@@ -1,0 +1,27 @@
+# Core API & UI
+fastapi==0.162.5
+uvicorn==0.54.0
+streamlit==1.65.0
+
+# Auth & Security
+PyJWT==2.15.1
+bcrypt==5.1.0
+
+# RAG, Embeddings & LLM
+ollama==0.6.5
+chromadb==1.5.9
+sentence-transformers==6.3.0
+PyYAML==6.0.4
+
+# Privacy / PII Detection & Synthetic Data
+presidio-analyzer==2.2.365
+spacy==3.8.18
+Faker==40.63.0
+
+# Data & HTTP Clients
+pandas==2.3.3
+requests==2.34.2
+httpx==0.29.0
+
+# Note: Also install the spaCy English model after pip install:
+# python -m spacy download en_core_web_sm

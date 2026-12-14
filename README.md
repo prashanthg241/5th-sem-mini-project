@@ -67,6 +67,8 @@ privrag-hr/
 │   └── manual_quality_scoring.csv # 50-row CSV for manual 1-5 answer quality scoring
 ├── README.md                # Setup, architecture, run commands, and live demo script
 ├── EXPLAIN.md               # Viva-ready section-by-section explanation of every file
+├── requirements.txt         # Pinned Python dependencies
+├── run.bat                  # One-click Windows launcher for FastAPI + Streamlit
 └── TESTING.md               # Test cases and expected results for Phases 1-9
 ```
 
@@ -83,7 +85,7 @@ privrag-hr/
 ```powershell
 python -m venv venv
 .\venv\Scripts\activate
-pip install fastapi uvicorn pyjwt bcrypt ollama chromadb sentence-transformers pyyaml presidio-analyzer spacy faker streamlit pandas requests httpx
+pip install -r requirements.txt
 python -m spacy download en_core_web_sm
 ```
 
