@@ -4,7 +4,6 @@ Calls the existing FastAPI backend without altering backend or security logic.
 Features:
 - Centered glassmorphic login card with shield logo & gradient button
 - Clean top bar with app title, user name, colored role badge, and Logout
-- Horizontal Privacy Pipeline Strip highlighting executed/blocked stages
 - Custom left/right chat bubbles, 4 role-specific clickable question chips,
   red lock cards for blocked/refused replies, and per-answer Privacy report
 - HR-only Audit Dashboard tab with 4 metric cards, block-reason bar chart,
@@ -26,16 +25,6 @@ import streamlit as st
 
 API_BASE_URL = os.getenv("PRIVRAG_API_URL", "http://127.0.0.1:8000").rstrip("/")
 REQUEST_TIMEOUT_SECONDS = 120
-
-PIPELINE_STEPS = [
-    "Login (JWT)",
-    "Input guard",
-    "Role filter",
-    "PII masking",
-    "Local LLM",
-    "Output guard",
-    "Audit",
-]
 
 ROLE_EXAMPLE_CHIPS: dict[str, list[str]] = {
     "employee": [
@@ -227,47 +216,6 @@ def _inject_custom_css() -> None:
             font-size: 0.78rem;
             font-weight: 600;
             letter-spacing: 0.02em;
-        }
-
-        /* Privacy Pipeline Strip */
-        .pipeline-strip {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.42rem;
-            background: rgba(17, 24, 39, 0.78);
-            border: 1px solid rgba(148, 163, 184, 0.16);
-            border-radius: 12px;
-            padding: 0.55rem 0.9rem;
-            margin: 0.4rem 0 1.0rem 0;
-            box-shadow: 0 6px 20px rgba(2, 6, 23, 0.3);
-        }
-        .pipe-step {
-            font-size: 0.76rem;
-            font-weight: 600;
-            padding: 0.24rem 0.62rem;
-            border-radius: 999px;
-            white-space: nowrap;
-        }
-        .pipe-ran {
-            background: rgba(20, 184, 166, 0.16);
-            color: #5EEAD4;
-            border: 1px solid rgba(20, 184, 166, 0.45);
-        }
-        .pipe-blocked {
-            background: rgba(239, 68, 68, 0.18);
-            color: #FCA5A5;
-            border: 1px solid rgba(239, 68, 68, 0.6);
-        }
-        .pipe-idle {
-            background: rgba(30, 41, 59, 0.55);
-            color: #64748B;
-            border: 1px solid rgba(148, 163, 184, 0.14);
-        }
-        .pipe-arrow {
-            color: #475569;
-            font-size: 0.78rem;
-            font-weight: 700;
         }
 
         /* Chat Bubbles */
@@ -497,57 +445,6 @@ def _format_sources_list(sources: list[Any]) -> list[str]:
     return items
 
 
-def _compute_pipeline_states(last_assistant_msg: dict[str, Any] | None) -> dict[str, str]:
-    """Return status ('ran', 'blocked', or 'idle') for each step in PIPELINE_STEPS."""
-    states = {step: "idle" for step in PIPELINE_STEPS}
-    states["Login (JWT)"] = "ran"
-    if not last_assistant_msg:
-        return states
-
-    route = str(last_assistant_msg.get("route") or "")
-    action = str(last_assistant_msg.get("action") or "allowed")
-    sources = last_assistant_msg.get("sources") or []
-    used_sql = route.startswith("sql_") or any(
-        isinstance(s, str) and s.startswith("sqlite:") for s in sources
-    )
-
-    if route == "input_guard_blocked":
-        states["Input guard"] = "blocked"
-        states["Audit"] = "ran"
-        return states
-
-    states["Input guard"] = "ran"
-    if route == "rbac_refusal":
-        states["Role filter"] = "blocked"
-        states["Audit"] = "ran"
-        return states
-
-    states["Role filter"] = "ran"
-    if not used_sql:
-        states["PII masking"] = "ran"
-        states["Local LLM"] = "ran"
-
-    if route == "output_guard_blocked" or (action == "blocked" and route not in {"input_guard_blocked", "rbac_refusal"}):
-        states["Output guard"] = "blocked"
-    else:
-        states["Output guard"] = "ran"
-
-    states["Audit"] = "ran"
-    return states
-
-
-def _render_pipeline_strip(last_assistant_msg: dict[str, Any] | None) -> None:
-    states = _compute_pipeline_states(last_assistant_msg)
-    parts: list[str] = []
-    for idx, step in enumerate(PIPELINE_STEPS):
-        status = states[step]
-        cls = "pipe-ran" if status == "ran" else ("pipe-blocked" if status == "blocked" else "pipe-idle")
-        parts.append(f'<span class="pipe-step {cls}">{html.escape(step)}</span>')
-        if idx < len(PIPELINE_STEPS) - 1:
-            parts.append('<span class="pipe-arrow">&rsaquo;</span>')
-    st.markdown(f'<div class="pipeline-strip">{"".join(parts)}</div>', unsafe_allow_html=True)
-
-
 def _summarize_block_reason(reason: str | None) -> str:
     if not reason:
         return "Unspecified"
@@ -738,8 +635,6 @@ def _render_chat_message(msg: dict[str, Any], user_initials: str) -> None:
 
 def render_chat_page(role: str) -> None:
     messages: list[dict[str, Any]] = st.session_state.setdefault("messages", [])
-    last_assistant = next((m for m in reversed(messages) if m["role"] == "assistant"), None)
-    _render_pipeline_strip(last_assistant)
 
     # 4 clickable example-question chips tailored to user's role
     chips = ROLE_EXAMPLE_CHIPS.get(role, ROLE_EXAMPLE_CHIPS["employee"])
