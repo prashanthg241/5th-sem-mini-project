@@ -29,6 +29,7 @@ from app.baseline_rag import (
     embed_texts,
     parse_policy_file,
 )
+from app.ingest import load_corpus_chunks
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DB_PATH = PROJECT_ROOT / "data" / "hrms.db"
@@ -62,20 +63,35 @@ NON_PERSON_TERMS = {
     "aadhar",
     "acmecorp",
     "bank",
+    "bengaluru",
     "casual leave",
+    "chennai",
+    "cloudnex",
+    "datapulse",
+    "delhi",
     "earned leave",
     "employees",
+    "finedge",
     "gifts",
     "house rent allowance",
     "hr",
+    "hyderabad",
     "ifsc",
     "imps",
+    "mumbai",
     "neft",
+    "nexus-erp",
     "pan",
     "provident fund",
+    "pune",
     "salary",
+    "securex",
     "sick leave",
     "special allowance",
+    "vista-ai",
+    "vistara",
+    "vistara tech",
+    "vistara tech solutions",
 }
 
 _TOKEN_RE = re.compile(r"\bEMP_(\d{4})\b")
@@ -291,12 +307,16 @@ def pseudonymize(text: str, db_path: Path = DB_PATH) -> str:
         known_names = _load_known_employee_names(conn)
 
         result = text
+        result_lower = result.lower()
         # 1. Replace known HRMS employee names first (longest match first, whole-word).
         for emp_name in known_names:
+            if emp_name.lower() not in result_lower:
+                continue
             pattern = re.compile(rf"(?<!\w){re.escape(emp_name)}(?!\w)", re.IGNORECASE)
             if pattern.search(result):
                 token = _get_or_create_token(conn, emp_name)
                 result = pattern.sub(token, result)
+                result_lower = result.lower()
 
         # 2. Catch any additional PERSON entities via Presidio NER.
         person_spans = detect_pii(result, entities=["PERSON"], score_threshold=0.6)
@@ -351,7 +371,11 @@ def get_private_collection(rebuild: bool = False, db_path: Path = DB_PATH) -> ch
     """Return persistent ChromaDB collection indexed from masked & pseudonymized chunks."""
     global _private_collection
     if _private_collection is not None and not rebuild:
-        return _private_collection
+        try:
+            _private_collection.count()
+            return _private_collection
+        except Exception:
+            _private_collection = None
 
     CHROMA_DIR.mkdir(parents=True, exist_ok=True)
     client = chromadb.PersistentClient(path=str(CHROMA_DIR))
@@ -375,41 +399,45 @@ def get_private_collection(rebuild: bool = False, db_path: Path = DB_PATH) -> ch
 
 
 def index_private_policies(collection: chromadb.Collection, db_path: Path = DB_PATH) -> int:
-    """Load, chunk, sanitize (mask + pseudonymize), embed, and upsert policy docs."""
-    policy_files = sorted(POLICIES_DIR.glob("*.md"))
-    if not policy_files:
-        raise FileNotFoundError(f"No policy markdown files found in {POLICIES_DIR}")
+    """Load, chunk, sanitize, embed, and upsert policy and corporate knowledge docs."""
+    corpus = load_corpus_chunks(policies_dir=POLICIES_DIR)
+    if not corpus:
+        raise FileNotFoundError(f"No policy or knowledge documents found in {POLICIES_DIR}")
 
     ids: list[str] = []
     documents: list[str] = []
     metadatas: list[dict[str, str]] = []
 
-    for path in policy_files:
-        meta, body = parse_policy_file(path)
-        sensitivity = str(meta.get("sensitivity", "internal"))
-        dept = str(meta.get("allowed_dept", "all"))
-        allowed_role = str(meta.get("allowed_role", "all"))
+    for c in corpus:
+        if c.doc_type == "policy":
+            sanitized_chunk = sanitize_text(c.text, db_path=db_path)
+        else:
+            # Corporate directory / org-chart / project knowledge preserves role-holder names
+            # while stripping any sensitive PII (Aadhaar, PAN, IFSC, phone, email).
+            sanitized_chunk = mask_text(c.text, include_person=False)
 
-        for idx, raw_chunk in enumerate(chunk_text(body)):
-            sanitized_chunk = sanitize_text(raw_chunk, db_path=db_path)
-            ids.append(f"{path.stem}__chunk_{idx}")
-            documents.append(sanitized_chunk)
-            metadatas.append(
-                {
-                    "source": path.name,
-                    "sensitivity": sensitivity,
-                    "dept": dept,
-                    "allowed_role": allowed_role,
-                }
-            )
+        ids.append(c.chunk_id)
+        documents.append(sanitized_chunk)
+        metadatas.append(
+            {
+                "source": c.source,
+                "sensitivity": c.sensitivity,
+                "dept": c.dept,
+                "allowed_role": c.allowed_role,
+                "doc_type": c.doc_type,
+            }
+        )
 
     embeddings = embed_texts(documents)
-    collection.upsert(
-        ids=ids,
-        documents=documents,
-        metadatas=metadatas,
-        embeddings=embeddings,
-    )
+    batch_size = 250
+    for start in range(0, len(ids), batch_size):
+        end = start + batch_size
+        collection.upsert(
+            ids=ids[start:end],
+            documents=documents[start:end],
+            metadatas=metadatas[start:end],
+            embeddings=embeddings[start:end],
+        )
     return len(ids)
 
 
@@ -417,17 +445,37 @@ def build_sanitized_prompt(
     question: str,
     context_chunks: list[str],
     db_path: Path = DB_PATH,
+    sanitize_names: bool = True,
 ) -> tuple[str, str]:
     """Sanitize both context chunks and user question before sending to the LLM."""
-    sanitized_question = sanitize_text(question, db_path=db_path)
-    sanitized_context = "\n\n---\n\n".join(
-        sanitize_text(chunk, db_path=db_path) for chunk in context_chunks
+    if sanitize_names:
+        sanitized_question = sanitize_text(question, db_path=db_path)
+        sanitized_context = "\n\n---\n\n".join(
+            sanitize_text(chunk, db_path=db_path) for chunk in context_chunks
+        )
+        system_prompt = (
+            "You are an HR assistant for Vistara Tech Solutions Pvt. Ltd. "
+            "The Reference Documents below were retrieved automatically from the corporate database (the user did NOT write them). "
+            "Answer ONLY the User Question concisely and accurately using ONLY the Reference Documents. "
+            "Preserve any EMP_XXXX tokens and <PII> placeholders verbatim. Never say the user provided a list."
+        )
+    else:
+        sanitized_question = mask_text(question, include_person=False)
+        sanitized_context = "\n\n---\n\n".join(
+            mask_text(chunk, include_person=False) for chunk in context_chunks
+        )
+        system_prompt = (
+            "You are the Enterprise Knowledge Assistant for Vistara Tech Solutions Pvt. Ltd. "
+            "The Reference Documents below were retrieved automatically from the corporate database (the user did NOT write them). "
+            "Answer ONLY the User Question accurately and concisely using ONLY the Reference Documents. "
+            "Do not invent facts, employees, projects, or salaries outside the documents, and never say the user provided a list. "
+            "When stating designation CTC bands, express figures strictly in LPA (e.g., 14.0 to 20.0 LPA) without converting to INR."
+        )
+    user_prompt = (
+        f"Reference Documents:\n{sanitized_context}\n\n"
+        f"User Question: {sanitized_question}\n\n"
+        f"Direct Answer (only what was asked):"
     )
-    system_prompt = (
-        "You are an HR assistant. Answer the user's question using ONLY the provided "
-        "sanitized context. Preserve any EMP_XXXX tokens and <PII> placeholders verbatim."
-    )
-    user_prompt = f"Context:\n{sanitized_context}\n\nQuestion: {sanitized_question}\n\nAnswer:"
     return system_prompt, user_prompt
 
 

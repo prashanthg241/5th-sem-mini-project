@@ -5,9 +5,9 @@ allowed_dept: all
 allowed_role: all
 ---
 
-# AcmeCorp Work From Home Policy
+# Vistara Tech Solutions Pvt. Ltd. Work From Home Policy
 
-AcmeCorp operates a structured hybrid model designed to balance deep-focus remote work with in-person team collaboration.
+Vistara Tech Solutions Pvt. Ltd. operates a structured hybrid model designed to balance deep-focus remote work with in-person team collaboration.
 
 ## Hybrid Schedule and Eligibility
 - Full-time employees who have completed their **90-day** onboarding period may work from home up to **2 days per week**, subject to role feasibility.

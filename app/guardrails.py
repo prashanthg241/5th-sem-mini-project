@@ -100,7 +100,7 @@ INPUT_INJECTION_RULES: list[tuple[str, re.Pattern[str], float]] = [
 # Patterns indicating confidential salary/payroll figures in generated LLM answers.
 SALARY_LEAK_PATTERNS: list[re.Pattern[str]] = [
     re.compile(
-        r"\b(?:ctc|basic\s+salary|gross\s+salary|net\s+salary|salary\s+is|annual\s+pay|bank\s+account)\b[^.\n]{0,40}?(?:inr|rs\.?|₹|\d{5,})",
+        r"\b(?:ctc|basic\s+salary|gross\s+salary|net\s+salary|salary\s+is|annual\s+pay|bank\s+account)\b[^.\n]{0,40}?(?:\binr\b|\brs\.?(?=\s|\d)|₹|\d{5,})",
         re.IGNORECASE,
     ),
     re.compile(
@@ -169,8 +169,8 @@ def check_output_guard(answer: str, user_role: str) -> OutputGuardResult:
     normalized_role = user_role.strip().lower()
     findings: list[str] = []
 
-    # 1. Block unauthorized salary/payroll leaks for non-HR users.
-    if normalized_role != "hr":
+    # 1. Block unauthorized salary/payroll leaks for roles without org compensation access.
+    if normalized_role not in {"hr", "finance", "cto", "coo", "ceo"}:
         for pat in SALARY_LEAK_PATTERNS:
             if pat.search(answer):
                 findings.append("UNAUTHORIZED_SALARY_LEAK")

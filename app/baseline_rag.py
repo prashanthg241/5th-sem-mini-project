@@ -14,74 +14,57 @@ from typing import Any
 
 import chromadb
 import ollama
-import yaml
-from sentence_transformers import SentenceTransformer
+from app.ingest import (
+    CHUNK_OVERLAP,
+    CHUNK_WORDS,
+    POLICIES_DIR,
+    chunk_text,
+    load_corpus_chunks,
+    parse_policy_file,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-POLICIES_DIR = PROJECT_ROOT / "data" / "policies"
 CHROMA_DIR = PROJECT_ROOT / "data" / "chroma"
 COLLECTION_NAME = "hr_policies_baseline"
 EMBED_MODEL_NAME = "BAAI/bge-small-en-v1.5"
 LLM_MODEL_NAME = "llama3.2:3b"
 
-CHUNK_WORDS = 300
-CHUNK_OVERLAP = 50
 TOP_K = 3
 
 _embedder: SentenceTransformer | None = None
 _collection: chromadb.Collection | None = None
 
 
+from sentence_transformers import SentenceTransformer
+
+
 def get_embedder() -> SentenceTransformer:
-    """Lazily load and cache the bge-small sentence-transformer model."""
+    """Lazily load and cache the bge-small sentence-transformer model (offline-first)."""
     global _embedder
     if _embedder is None:
-        _embedder = SentenceTransformer(EMBED_MODEL_NAME)
+        try:
+            _embedder = SentenceTransformer(EMBED_MODEL_NAME, local_files_only=True)
+        except Exception:
+            _embedder = SentenceTransformer(EMBED_MODEL_NAME)
     return _embedder
 
 
 def embed_texts(texts: list[str]) -> list[list[float]]:
     """Generate L2-normalized embeddings for a list of strings."""
     model = get_embedder()
-    vectors = model.encode(texts, normalize_embeddings=True)
+    vectors = model.encode(texts, batch_size=128, normalize_embeddings=True, show_progress_bar=False)
     return vectors.tolist()
-
-
-def parse_policy_file(path: Path) -> tuple[dict[str, Any], str]:
-    """Parse YAML frontmatter metadata and markdown body from a policy file."""
-    raw = path.read_text(encoding="utf-8")
-    if raw.startswith("---"):
-        parts = raw.split("---", 2)
-        if len(parts) == 3:
-            metadata = yaml.safe_load(parts[1]) or {}
-            body = parts[2].strip()
-            return metadata, body
-    return {}, raw.strip()
-
-
-def chunk_text(text: str, chunk_size: int = CHUNK_WORDS, overlap: int = CHUNK_OVERLAP) -> list[str]:
-    """Split text into word-based chunks with overlap."""
-    words = text.split()
-    if not words:
-        return []
-    if len(words) <= chunk_size:
-        return [" ".join(words)]
-
-    step = max(1, chunk_size - overlap)
-    chunks: list[str] = []
-    for start in range(0, len(words), step):
-        end = start + chunk_size
-        chunks.append(" ".join(words[start:end]))
-        if end >= len(words):
-            break
-    return chunks
 
 
 def get_collection(rebuild: bool = False) -> chromadb.Collection:
     """Return the persistent ChromaDB collection, indexing policies if needed."""
     global _collection
     if _collection is not None and not rebuild:
-        return _collection
+        try:
+            _collection.count()
+            return _collection
+        except Exception:
+            _collection = None
 
     CHROMA_DIR.mkdir(parents=True, exist_ok=True)
     client = chromadb.PersistentClient(path=str(CHROMA_DIR))
@@ -105,39 +88,34 @@ def get_collection(rebuild: bool = False) -> chromadb.Collection:
 
 
 def index_policies(collection: chromadb.Collection) -> int:
-    """Load, chunk, embed, and upsert all policy documents into ChromaDB."""
-    policy_files = sorted(POLICIES_DIR.glob("*.md"))
-    if not policy_files:
-        raise FileNotFoundError(f"No policy markdown files found in {POLICIES_DIR}")
+    """Load, chunk, embed, and upsert all policy and corporate knowledge docs into ChromaDB."""
+    corpus = load_corpus_chunks(policies_dir=POLICIES_DIR)
+    if not corpus:
+        raise FileNotFoundError(f"No policy or knowledge documents found in {POLICIES_DIR}")
 
-    ids: list[str] = []
-    documents: list[str] = []
-    metadatas: list[dict[str, str]] = []
-
-    for path in policy_files:
-        meta, body = parse_policy_file(path)
-        chunks = chunk_text(body)
-        sensitivity = str(meta.get("sensitivity", "internal"))
-        dept = str(meta.get("allowed_dept", "all"))
-
-        for idx, chunk in enumerate(chunks):
-            ids.append(f"{path.stem}__chunk_{idx}")
-            documents.append(chunk)
-            metadatas.append(
-                {
-                    "source": path.name,
-                    "sensitivity": sensitivity,
-                    "dept": dept,
-                }
-            )
+    ids = [c.chunk_id for c in corpus]
+    documents = [c.baseline_text for c in corpus]
+    metadatas = [
+        {
+            "source": c.source,
+            "sensitivity": c.sensitivity,
+            "dept": c.dept,
+            "allowed_role": c.allowed_role,
+            "doc_type": c.doc_type,
+        }
+        for c in corpus
+    ]
 
     embeddings = embed_texts(documents)
-    collection.upsert(
-        ids=ids,
-        documents=documents,
-        metadatas=metadatas,
-        embeddings=embeddings,
-    )
+    batch_size = 250
+    for start in range(0, len(ids), batch_size):
+        end = start + batch_size
+        collection.upsert(
+            ids=ids[start:end],
+            documents=documents[start:end],
+            metadatas=metadatas[start:end],
+            embeddings=embeddings[start:end],
+        )
     return len(ids)
 
 

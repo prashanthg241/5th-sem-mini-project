@@ -1,0 +1,307 @@
+[
+  {
+    "dept_id": "DEPT-EXEC",
+    "name": "Executive Leadership",
+    "head_id": "EMP001",
+    "head_name": "Raghavendra Kulkarni",
+    "head_designation": "CEO",
+    "reports_to_exec": "Board of Directors",
+    "employee_count": 7,
+    "primary_locations": [
+      "Bengaluru",
+      "Mumbai"
+    ],
+    "responsibilities": "Sets corporate vision, technology roadmap, enterprise governance, client partnerships, and operational oversight across all global delivery centers.",
+    "associated_projects": [
+      "VISTA-AI",
+      "CLOUDNEX",
+      "SECUREX",
+      "DATAPULSE",
+      "FINEDGE",
+      "NEXUS-ERP"
+    ],
+    "key_skills": [
+      "Corporate Strategy",
+      "Enterprise Architecture",
+      "Global Delivery"
+    ]
+  },
+  {
+    "dept_id": "DEPT-AIML",
+    "name": "Artificial Intelligence and Machine Learning",
+    "head_id": "EMP011",
+    "head_name": "Harsh Chahal",
+    "head_designation": "Department Head",
+    "reports_to_exec": "SVP (Nandini Srinivasan)",
+    "employee_count": 210,
+    "primary_locations": [
+      "Bengaluru",
+      "Hyderabad",
+      "Pune"
+    ],
+    "responsibilities": "Designs and delivers enterprise generative AI assistants, retrieval-augmented generation pipelines, NLP/LLM fine-tuning, computer vision models, and responsible AI evaluation frameworks.",
+    "associated_projects": [
+      "VISTA-AI",
+      "DATAPULSE"
+    ],
+    "key_skills": [
+      "Python",
+      "PyTorch",
+      "LangChain",
+      "RAG",
+      "Transformers",
+      "Vector Databases",
+      "FastAPI",
+      "MLOps"
+    ]
+  },
+  {
+    "dept_id": "DEPT-SWD",
+    "name": "Software Development",
+    "head_id": "EMP222",
+    "head_name": "Rushil Din",
+    "head_designation": "Department Head",
+    "reports_to_exec": "SVP (Nandini Srinivasan)",
+    "employee_count": 356,
+    "primary_locations": [
+      "Bengaluru",
+      "Hyderabad",
+      "Chennai",
+      "Pune",
+      "Mumbai"
+    ],
+    "responsibilities": "Builds scalable backend microservices, enterprise web applications, API ecosystems, and core financial and ERP software products for global and Indian enterprise clients.",
+    "associated_projects": [
+      "VISTA-AI",
+      "FINEDGE",
+      "NEXUS-ERP"
+    ],
+    "key_skills": [
+      "Java",
+      "Spring Boot",
+      "Python",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Microservices",
+      "PostgreSQL"
+    ]
+  },
+  {
+    "dept_id": "DEPT-CLD",
+    "name": "Cloud Computing",
+    "head_id": "EMP577",
+    "head_name": "Urvi Bhavsar",
+    "head_designation": "Department Head",
+    "reports_to_exec": "EVP (Kavitha Narayanan)",
+    "employee_count": 180,
+    "primary_locations": [
+      "Bengaluru",
+      "Chennai",
+      "Pune",
+      "Hyderabad"
+    ],
+    "responsibilities": "Architects multi-cloud landing zones, container orchestration platforms, cloud-native modernization migrations, FinOps optimization, and high-availability infrastructure.",
+    "associated_projects": [
+      "CLOUDNEX",
+      "VISTA-AI",
+      "NEXUS-ERP"
+    ],
+    "key_skills": [
+      "AWS",
+      "Azure",
+      "GCP",
+      "Terraform",
+      "Kubernetes",
+      "Docker",
+      "Go",
+      "Networking"
+    ]
+  },
+  {
+    "dept_id": "DEPT-SEC",
+    "name": "Cybersecurity",
+    "head_id": "EMP757",
+    "head_name": "Zehaan Babu",
+    "head_designation": "Department Head",
+    "reports_to_exec": "EVP (Kavitha Narayanan)",
+    "employee_count": 150,
+    "primary_locations": [
+      "Bengaluru",
+      "Mumbai",
+      "Delhi",
+      "Hyderabad"
+    ],
+    "responsibilities": "Operates enterprise zero-trust security architecture, SIEM threat detection, application security reviews, PCI-DSS/RBI compliance automation, and PII protection.",
+    "associated_projects": [
+      "SECUREX",
+      "FINEDGE",
+      "CLOUDNEX"
+    ],
+    "key_skills": [
+      "Zero-Trust IAM",
+      "SIEM",
+      "Rust",
+      "Python",
+      "OPA",
+      "AppSec",
+      "ISO 27001",
+      "Cloud Security"
+    ]
+  },
+  {
+    "dept_id": "DEPT-DATA",
+    "name": "Data Engineering",
+    "head_id": "EMP907",
+    "head_name": "Tanmayi Dixit",
+    "head_designation": "Department Head",
+    "reports_to_exec": "SVP (Nandini Srinivasan)",
+    "employee_count": 180,
+    "primary_locations": [
+      "Bengaluru",
+      "Hyderabad",
+      "Pune",
+      "Chennai"
+    ],
+    "responsibilities": "Builds real-time streaming pipelines, lakehouse architectures, ETL/ELT orchestration, enterprise data governance, and analytical feature stores.",
+    "associated_projects": [
+      "DATAPULSE",
+      "VISTA-AI",
+      "FINEDGE"
+    ],
+    "key_skills": [
+      "Apache Spark",
+      "Kafka",
+      "Apache Iceberg",
+      "Snowflake",
+      "dbt",
+      "Airflow",
+      "SQL",
+      "Python"
+    ]
+  },
+  {
+    "dept_id": "DEPT-QA",
+    "name": "Quality Assurance",
+    "head_id": "EMP1085",
+    "head_name": "Alexander Kakar",
+    "head_designation": "Department Head",
+    "reports_to_exec": "SVP (Nandini Srinivasan)",
+    "employee_count": 140,
+    "primary_locations": [
+      "Chennai",
+      "Bengaluru",
+      "Pune",
+      "Hyderabad"
+    ],
+    "responsibilities": "Leads automated regression suites, performance & chaos testing, security QA gates, and release certification across all Vistara Tech delivery programs.",
+    "associated_projects": [
+      "VISTA-AI",
+      "CLOUDNEX",
+      "SECUREX",
+      "DATAPULSE",
+      "FINEDGE",
+      "NEXUS-ERP"
+    ],
+    "key_skills": [
+      "Playwright",
+      "Selenium",
+      "Pytest",
+      "JMeter",
+      "API Testing",
+      "Contract Testing",
+      "CI/CD QA"
+    ]
+  },
+  {
+    "dept_id": "DEPT-DEVOPS",
+    "name": "DevOps",
+    "head_id": "EMP1225",
+    "head_name": "Ojas Basu",
+    "head_designation": "Department Head",
+    "reports_to_exec": "EVP (Kavitha Narayanan)",
+    "employee_count": 117,
+    "primary_locations": [
+      "Bengaluru",
+      "Pune",
+      "Hyderabad",
+      "Chennai"
+    ],
+    "responsibilities": "Maintains CI/CD automation, GitOps deployment pipelines, observability stacks, incident response SRE rotations, and production SLA compliance.",
+    "associated_projects": [
+      "CLOUDNEX",
+      "VISTA-AI",
+      "SECUREX",
+      "DATAPULSE",
+      "FINEDGE"
+    ],
+    "key_skills": [
+      "Kubernetes",
+      "GitHub Actions",
+      "ArgoCD",
+      "Prometheus",
+      "Grafana",
+      "Terraform",
+      "Linux",
+      "SRE"
+    ]
+  },
+  {
+    "dept_id": "DEPT-HR",
+    "name": "Human Resources",
+    "head_id": "EMP1343",
+    "head_name": "Priya Jain",
+    "head_designation": "Department Head",
+    "reports_to_exec": "EVP (Rajeshwar Deshpande)",
+    "employee_count": 80,
+    "primary_locations": [
+      "Bengaluru",
+      "Mumbai",
+      "Delhi",
+      "Hyderabad",
+      "Chennai",
+      "Pune"
+    ],
+    "responsibilities": "Manages technical recruitment, onboarding, performance appraisal calibration, employee engagement, HR policy governance, compensation administration, and statutory labor compliance.",
+    "associated_projects": [
+      "NEXUS-ERP"
+    ],
+    "key_skills": [
+      "Talent Acquisition",
+      "HRIS",
+      "Compensation & Benefits",
+      "Employee Relations",
+      "L&D",
+      "Labor Compliance"
+    ]
+  },
+  {
+    "dept_id": "DEPT-FIN",
+    "name": "Finance and Administration",
+    "head_id": "EMP1423",
+    "head_name": "Tamanna Vaidya",
+    "head_designation": "Department Head",
+    "reports_to_exec": "EVP (Rajeshwar Deshpande)",
+    "employee_count": 80,
+    "primary_locations": [
+      "Bengaluru",
+      "Mumbai",
+      "Delhi",
+      "Pune"
+    ],
+    "responsibilities": "Oversees corporate financial planning, monthly payroll disbursement, TDS & GST filings, client billing, audit compliance, and pan-India office facilities administration.",
+    "associated_projects": [
+      "FINEDGE",
+      "NEXUS-ERP"
+    ],
+    "key_skills": [
+      "FP&A",
+      "Payroll & TDS",
+      "GST Compliance",
+      "IndAS",
+      "Vendor Management",
+      "Procurement",
+      "Facilities Admin"
+    ]
+  }
+]

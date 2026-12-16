@@ -1,0 +1,673 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R] /Count 11 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 5135 >>
+stream
+BT
+/F2 15 Tf 1 0 0 1 48 750 Tm (Vistara Tech Solutions Pvt. Ltd. - Project Portfolio & Technical Documentation) Tj
+/F2 11.5 Tf 1 0 0 1 48 720 Tm (Vistara Tech Solutions - Enterprise Project Portfolio) Tj
+/F1 9.5 Tf 1 0 0 1 48 704 Tm (This document describes active and completed client delivery programs, project leadership,) Tj
+/F1 9.5 Tf 1 0 0 1 48 690.5 Tm (cross-functional squad structures, technology stacks, and inter-project dependencies at) Tj
+/F1 9.5 Tf 1 0 0 1 48 677.0 Tm (Vistara Tech Solutions Pvt. Ltd.) Tj
+/F2 11.5 Tf 1 0 0 1 48 653.5 Tm (Project VISTA-AI: VISTA-AI - Enterprise AI and Knowledge Assistant) Tj
+/F1 9.5 Tf 1 0 0 1 48 637.5 Tm (Client: BharatFinCorp Limited | Business Domain: Enterprise Generative AI & Knowledge) Tj
+/F1 9.5 Tf 1 0 0 1 48 624.0 Tm (Management | Status: Active - Production Phase 2) Tj
+/F1 9.5 Tf 1 0 0 1 48 610.5 Tm (Timeline: 2024-03-01 to 2026-06-30 | Primary Department: Artificial Intelligence and Machine) Tj
+/F1 9.5 Tf 1 0 0 1 48 597.0 Tm (Learning) Tj
+/F1 9.5 Tf 1 0 0 1 48 583.5 Tm (Description: Privacy-preserving enterprise RAG platform and multimodal internal knowledge) Tj
+/F1 9.5 Tf 1 0 0 1 48 570.0 Tm (assistant serving 25,000+ enterprise employees with role-based document access, PII) Tj
+/F1 9.5 Tf 1 0 0 1 48 556.5 Tm (redaction, and automated citation verification.) Tj
+/F1 9.5 Tf 1 0 0 1 48 543.0 Tm (Technology Stack: Python, FastAPI, LangChain, ChromaDB, PyTorch, React, Kubernetes, AWS EKS) Tj
+/F1 9.5 Tf 1 0 0 1 48 529.5 Tm (Dependencies: DATAPULSE \(vector & document ingestion pipelines\), SECUREX \(zero-trust RBAC &) Tj
+/F1 9.5 Tf 1 0 0 1 48 516.0 Tm (PII guardrails\)) Tj
+/F1 9.5 Tf 1 0 0 1 48 502.5 Tm (Leadership: Project Manager is Arunima Ahuja \(EMP018\); Technical Lead is Ekaraj Bath) Tj
+/F1 9.5 Tf 1 0 0 1 48 489.0 Tm (\(EMP030\); Team Lead is Ekta Bhalla \(EMP042\).) Tj
+/F1 9.5 Tf 1 0 0 1 48 475.5 Tm (Highest Authority: Department Head Harsh Chahal \(EMP011, Department Head\), reporting to CTO) Tj
+/F1 9.5 Tf 1 0 0 1 48 462.0 Tm (Dr. Anirudh Krishnan \(EMP002\) and CEO Raghavendra Kulkarni \(EMP001\).) Tj
+/F1 9.5 Tf 1 0 0 1 48 448.5 Tm (Team Members & Responsibilities:) Tj
+/F1 9.5 Tf 1 0 0 1 48 435.0 Tm (- EMP018 Arunima Ahuja \(Project Manager, Artificial Intelligence and Machine Learning\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 421.5 Tm (Project Role: Project Manager | Project Lead: Dr. Anirudh Krishnan \(EMP002\) | Reporting) Tj
+/F1 9.5 Tf 1 0 0 1 48 408.0 Tm (Manager: Tejas Kaul \(EMP014\) | Responsibility: End-to-end delivery planning, client) Tj
+/F1 9.5 Tf 1 0 0 1 48 394.5 Tm (stakeholder management, and milestone governance.) Tj
+/F1 9.5 Tf 1 0 0 1 48 381.0 Tm (- EMP030 Ekaraj Bath \(Technical Lead, Artificial Intelligence and Machine Learning\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 367.5 Tm (Project Role: Technical Lead | Project Lead: Arunima Ahuja \(EMP018\) | Reporting Manager:) Tj
+/F1 9.5 Tf 1 0 0 1 48 354.0 Tm (Arunima Ahuja \(EMP018\) | Responsibility: System architecture, technical design reviews, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 340.5 Tm (cross-squad integration standards.) Tj
+/F1 9.5 Tf 1 0 0 1 48 327.0 Tm (- EMP042 Ekta Bhalla \(Team Lead, Artificial Intelligence and Machine Learning\) | Project) Tj
+/F1 9.5 Tf 1 0 0 1 48 313.5 Tm (Role: Team Lead | Project Lead: Ekaraj Bath \(EMP030\) | Reporting Manager: Ekaraj Bath) Tj
+/F1 9.5 Tf 1 0 0 1 48 300.0 Tm (\(EMP030\) | Responsibility: Daily sprint execution, code quality, and engineering task) Tj
+/F1 9.5 Tf 1 0 0 1 48 286.5 Tm (coordination.) Tj
+/F1 9.5 Tf 1 0 0 1 48 273.0 Tm (- EMP062 Isaac Memon \(Senior Software Engineer, Artificial Intelligence and Machine) Tj
+/F1 9.5 Tf 1 0 0 1 48 259.5 Tm (Learning\) | Project Role: Senior Software Engineer | Project Lead: Ekta Bhalla \(EMP042\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 246.0 Tm (Reporting Manager: Ekta Bhalla \(EMP042\) | Responsibility: Core Artificial Intelligence and) Tj
+/F1 9.5 Tf 1 0 0 1 48 232.5 Tm (Machine Learning feature implementation, unit testing, and code reviews for VISTA-AI.) Tj
+/F1 9.5 Tf 1 0 0 1 48 219.0 Tm (- EMP082 Sai Muni \(Associate Software Engineer, Artificial Intelligence and Machine) Tj
+/F1 9.5 Tf 1 0 0 1 48 205.5 Tm (Learning\) | Project Role: Associate Software Engineer | Project Lead: Ekta Bhalla \(EMP042\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 192.0 Tm (Reporting Manager: Ekta Bhalla \(EMP042\) | Responsibility: Core Artificial Intelligence and) Tj
+/F1 9.5 Tf 1 0 0 1 48 178.5 Tm (Machine Learning feature implementation, unit testing, and code reviews for VISTA-AI.) Tj
+/F1 9.5 Tf 1 0 0 1 48 165.0 Tm (- EMP102 Unni Bhagat \(Senior Software Engineer, Artificial Intelligence and Machine) Tj
+/F1 9.5 Tf 1 0 0 1 48 151.5 Tm (Learning\) | Project Role: Senior Software Engineer | Project Lead: Ekta Bhalla \(EMP042\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 138.0 Tm (Reporting Manager: Ekta Bhalla \(EMP042\) | Responsibility: Core Artificial Intelligence and) Tj
+/F1 9.5 Tf 1 0 0 1 48 124.5 Tm (Machine Learning feature implementation, unit testing, and code reviews for VISTA-AI.) Tj
+/F1 9.5 Tf 1 0 0 1 48 111.0 Tm (- EMP122 Vidhi Dubey \(Associate Software Engineer, Artificial Intelligence and Machine) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 5569 >>
+stream
+BT
+/F1 9.5 Tf 1 0 0 1 48 750 Tm (Learning\) | Project Role: Associate Software Engineer | Project Lead: Ekta Bhalla \(EMP042\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 736.5 Tm (Reporting Manager: Ekta Bhalla \(EMP042\) | Responsibility: Core Artificial Intelligence and) Tj
+/F1 9.5 Tf 1 0 0 1 48 723.0 Tm (Machine Learning feature implementation, unit testing, and code reviews for VISTA-AI.) Tj
+/F1 9.5 Tf 1 0 0 1 48 709.5 Tm (- EMP142 Harish Borah \(Senior Software Engineer, Artificial Intelligence and Machine) Tj
+/F1 9.5 Tf 1 0 0 1 48 696.0 Tm (Learning\) | Project Role: Senior Software Engineer | Project Lead: Ekta Bhalla \(EMP042\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 682.5 Tm (Reporting Manager: Ekta Bhalla \(EMP042\) | Responsibility: Core Artificial Intelligence and) Tj
+/F1 9.5 Tf 1 0 0 1 48 669.0 Tm (Machine Learning feature implementation, unit testing, and code reviews for VISTA-AI.) Tj
+/F1 9.5 Tf 1 0 0 1 48 655.5 Tm (- EMP162 Neel Sathe \(Software Engineer, Artificial Intelligence and Machine Learning\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 642.0 Tm (Project Role: Software Engineer | Project Lead: Ekta Bhalla \(EMP042\) | Reporting Manager:) Tj
+/F1 9.5 Tf 1 0 0 1 48 628.5 Tm (Ekta Bhalla \(EMP042\) | Responsibility: Core Artificial Intelligence and Machine Learning) Tj
+/F1 9.5 Tf 1 0 0 1 48 615.0 Tm (feature implementation, unit testing, and code reviews for VISTA-AI.) Tj
+/F1 9.5 Tf 1 0 0 1 48 601.5 Tm (- EMP182 Triveni Palla \(Senior Software Engineer, Artificial Intelligence and Machine) Tj
+/F1 9.5 Tf 1 0 0 1 48 588.0 Tm (Learning\) | Project Role: Senior Software Engineer | Project Lead: Ekta Bhalla \(EMP042\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 574.5 Tm (Reporting Manager: Ekta Bhalla \(EMP042\) | Responsibility: Core Artificial Intelligence and) Tj
+/F1 9.5 Tf 1 0 0 1 48 561.0 Tm (Machine Learning feature implementation, unit testing, and code reviews for VISTA-AI.) Tj
+/F1 9.5 Tf 1 0 0 1 48 547.5 Tm (- EMP202 Raagini Boase \(Associate Software Engineer, Artificial Intelligence and Machine) Tj
+/F1 9.5 Tf 1 0 0 1 48 534.0 Tm (Learning\) | Project Role: Associate Software Engineer | Project Lead: Ekta Bhalla \(EMP042\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 520.5 Tm (Reporting Manager: Ekta Bhalla \(EMP042\) | Responsibility: Core Artificial Intelligence and) Tj
+/F1 9.5 Tf 1 0 0 1 48 507.0 Tm (Machine Learning feature implementation, unit testing, and code reviews for VISTA-AI.) Tj
+/F1 9.5 Tf 1 0 0 1 48 493.5 Tm (- EMP105 Ikbal Kothari \(Software Engineer, Artificial Intelligence and Machine Learning\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 480.0 Tm (Project Role: Software Engineer | Project Lead: Ekta Bhalla \(EMP042\) | Reporting Manager:) Tj
+/F1 9.5 Tf 1 0 0 1 48 466.5 Tm (Amrita Bhatti \(EMP045\) | Responsibility: Backend FastAPI endpoints and ingestion connectors) Tj
+/F1 9.5 Tf 1 0 0 1 48 453.0 Tm (for VISTA-AI.) Tj
+/F1 9.5 Tf 1 0 0 1 48 439.5 Tm (- EMP301 Hitesh Sant \(Senior Software Engineer, Software Development\) | Project Role:) Tj
+/F1 9.5 Tf 1 0 0 1 48 426.0 Tm (Software Development Specialist | Project Lead: Ekaraj Bath \(EMP030\) | Reporting Manager:) Tj
+/F1 9.5 Tf 1 0 0 1 48 412.5 Tm (Noah Sibal \(EMP265\) | Responsibility: Domain integration and compliance alignment for VISTA-) Tj
+/F1 9.5 Tf 1 0 0 1 48 399.0 Tm (AI.) Tj
+/F1 9.5 Tf 1 0 0 1 48 385.5 Tm (- EMP302 Janaki Sharaf \(Senior Software Engineer, Software Development\) | Project Role:) Tj
+/F1 9.5 Tf 1 0 0 1 48 372.0 Tm (Software Development Specialist | Project Lead: Ekaraj Bath \(EMP030\) | Reporting Manager:) Tj
+/F1 9.5 Tf 1 0 0 1 48 358.5 Tm (Joshua Walla \(EMP266\) | Responsibility: Domain integration and compliance alignment for) Tj
+/F1 9.5 Tf 1 0 0 1 48 345.0 Tm (VISTA-AI.) Tj
+/F1 9.5 Tf 1 0 0 1 48 331.5 Tm (- EMP960 Nakul Ray \(Senior Software Engineer, Data Engineering\) | Project Role: Data) Tj
+/F1 9.5 Tf 1 0 0 1 48 318.0 Tm (Pipeline Engineer | Project Lead: Ekaraj Bath \(EMP030\) | Reporting Manager: Anusha Mani) Tj
+/F1 9.5 Tf 1 0 0 1 48 304.5 Tm (\(EMP942\) | Responsibility: ETL/streaming ingestion, schema governance, and analytical) Tj
+/F1 9.5 Tf 1 0 0 1 48 291.0 Tm (pipelines for VISTA-AI.) Tj
+/F1 9.5 Tf 1 0 0 1 48 277.5 Tm (- EMP964 Daniel Chakraborty \(Senior Software Engineer, Data Engineering\) | Project Role:) Tj
+/F1 9.5 Tf 1 0 0 1 48 264.0 Tm (Data Pipeline Engineer | Project Lead: Ekaraj Bath \(EMP030\) | Reporting Manager: Yachana) Tj
+/F1 9.5 Tf 1 0 0 1 48 250.5 Tm (Sinha \(EMP928\) | Responsibility: ETL/streaming ingestion, schema governance, and analytical) Tj
+/F1 9.5 Tf 1 0 0 1 48 237.0 Tm (pipelines for VISTA-AI.) Tj
+/F1 9.5 Tf 1 0 0 1 48 223.5 Tm (- EMP1151 Chandani Gaba \(Senior Software Engineer, Quality Assurance\) | Project Role: QA) Tj
+/F1 9.5 Tf 1 0 0 1 48 210.0 Tm (Automation Lead | Project Lead: Ekaraj Bath \(EMP030\) | Reporting Manager: Logan Suresh) Tj
+/F1 9.5 Tf 1 0 0 1 48 196.5 Tm (\(EMP1109\) | Responsibility: Automated test suites, regression certification, and release) Tj
+/F1 9.5 Tf 1 0 0 1 48 183.0 Tm (quality gates for VISTA-AI.) Tj
+/F1 9.5 Tf 1 0 0 1 48 169.5 Tm (- EMP1152 Wridesh Ramachandran \(Senior Software Engineer, Quality Assurance\) | Project Role:) Tj
+/F1 9.5 Tf 1 0 0 1 48 156.0 Tm (QA Automation Lead | Project Lead: Ekaraj Bath \(EMP030\) | Reporting Manager: Qarin Bhargava) Tj
+/F1 9.5 Tf 1 0 0 1 48 142.5 Tm (\(EMP1110\) | Responsibility: Automated test suites, regression certification, and release) Tj
+/F1 9.5 Tf 1 0 0 1 48 129.0 Tm (quality gates for VISTA-AI.) Tj
+/F1 9.5 Tf 1 0 0 1 48 115.5 Tm (- EMP1290 Sachi Suresh \(Senior Software Engineer, DevOps\) | Project Role: DevOps & SRE) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 5161 >>
+stream
+BT
+/F1 9.5 Tf 1 0 0 1 48 750 Tm (Engineer | Project Lead: Ekaraj Bath \(EMP030\) | Reporting Manager: Vasudha Pall \(EMP1242\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 736.5 Tm (Responsibility: CI/CD pipelines, Kubernetes deployment automation, and observability for) Tj
+/F1 9.5 Tf 1 0 0 1 48 723.0 Tm (VISTA-AI.) Tj
+/F1 9.5 Tf 1 0 0 1 48 709.5 Tm (- EMP1291 Oliver Butala \(Senior Software Engineer, DevOps\) | Project Role: DevOps & SRE) Tj
+/F1 9.5 Tf 1 0 0 1 48 696.0 Tm (Engineer | Project Lead: Ekaraj Bath \(EMP030\) | Reporting Manager: Vamakshi Chatterjee) Tj
+/F1 9.5 Tf 1 0 0 1 48 682.5 Tm (\(EMP1243\) | Responsibility: CI/CD pipelines, Kubernetes deployment automation, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 669.0 Tm (observability for VISTA-AI.) Tj
+/F2 11.5 Tf 1 0 0 1 48 645.5 Tm (Project CLOUDNEX: CLOUDNEX - Cloud Infrastructure Modernization) Tj
+/F1 9.5 Tf 1 0 0 1 48 629.5 Tm (Client: Dakshin Logistics & Supply Chain Pvt. Ltd. | Business Domain: Multi-Cloud Migration) Tj
+/F1 9.5 Tf 1 0 0 1 48 616.0 Tm (& Platform Engineering | Status: Active - Migration Wave 3) Tj
+/F1 9.5 Tf 1 0 0 1 48 602.5 Tm (Timeline: 2024-01-15 to 2026-03-31 | Primary Department: Cloud Computing) Tj
+/F1 9.5 Tf 1 0 0 1 48 589.0 Tm (Description: End-to-end migration of legacy monolithic freight and warehouse systems into a) Tj
+/F1 9.5 Tf 1 0 0 1 48 575.5 Tm (resilient multi-region Kubernetes and Terraform-managed AWS/Azure landing zone.) Tj
+/F1 9.5 Tf 1 0 0 1 48 562.0 Tm (Technology Stack: Terraform, Kubernetes, AWS, Azure, Go, Docker, Prometheus, Grafana) Tj
+/F1 9.5 Tf 1 0 0 1 48 548.5 Tm (Dependencies: SECUREX \(cloud IAM & posture compliance\)) Tj
+/F1 9.5 Tf 1 0 0 1 48 535.0 Tm (Leadership: Project Manager is Forum Das \(EMP582\); Technical Lead is Mohammed Subramaniam) Tj
+/F1 9.5 Tf 1 0 0 1 48 521.5 Tm (\(EMP588\); Team Lead is Luke Rattan \(EMP598\).) Tj
+/F1 9.5 Tf 1 0 0 1 48 508.0 Tm (Highest Authority: Department Head Urvi Bhavsar \(EMP577, Department Head\), reporting to CTO) Tj
+/F1 9.5 Tf 1 0 0 1 48 494.5 Tm (Dr. Anirudh Krishnan \(EMP002\) and CEO Raghavendra Kulkarni \(EMP001\).) Tj
+/F1 9.5 Tf 1 0 0 1 48 481.0 Tm (Team Members & Responsibilities:) Tj
+/F1 9.5 Tf 1 0 0 1 48 467.5 Tm (- EMP582 Forum Das \(Project Manager, Cloud Computing\) | Project Role: Project Manager |) Tj
+/F1 9.5 Tf 1 0 0 1 48 454.0 Tm (Project Lead: Dr. Anirudh Krishnan \(EMP002\) | Reporting Manager: Gavin Chada \(EMP578\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 440.5 Tm (Responsibility: End-to-end delivery planning, client stakeholder management, and milestone) Tj
+/F1 9.5 Tf 1 0 0 1 48 427.0 Tm (governance.) Tj
+/F1 9.5 Tf 1 0 0 1 48 413.5 Tm (- EMP588 Mohammed Subramaniam \(Technical Lead, Cloud Computing\) | Project Role: Technical) Tj
+/F1 9.5 Tf 1 0 0 1 48 400.0 Tm (Lead | Project Lead: Forum Das \(EMP582\) | Reporting Manager: Forum Das \(EMP582\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 386.5 Tm (Responsibility: System architecture, technical design reviews, and cross-squad integration) Tj
+/F1 9.5 Tf 1 0 0 1 48 373.0 Tm (standards.) Tj
+/F1 9.5 Tf 1 0 0 1 48 359.5 Tm (- EMP598 Luke Rattan \(Team Lead, Cloud Computing\) | Project Role: Team Lead | Project Lead:) Tj
+/F1 9.5 Tf 1 0 0 1 48 346.0 Tm (Mohammed Subramaniam \(EMP588\) | Reporting Manager: Mohammed Subramaniam \(EMP588\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 332.5 Tm (Responsibility: Daily sprint execution, code quality, and engineering task coordination.) Tj
+/F1 9.5 Tf 1 0 0 1 48 319.0 Tm (- EMP616 Darika Bath \(Senior Software Engineer, Cloud Computing\) | Project Role: Senior) Tj
+/F1 9.5 Tf 1 0 0 1 48 305.5 Tm (Software Engineer | Project Lead: Luke Rattan \(EMP598\) | Reporting Manager: Luke Rattan) Tj
+/F1 9.5 Tf 1 0 0 1 48 292.0 Tm (\(EMP598\) | Responsibility: Core Cloud Computing feature implementation, unit testing, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 278.5 Tm (code reviews for CLOUDNEX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 265.0 Tm (- EMP634 Nidhi Bail \(Software Engineer, Cloud Computing\) | Project Role: Software Engineer |) Tj
+/F1 9.5 Tf 1 0 0 1 48 251.5 Tm (Project Lead: Luke Rattan \(EMP598\) | Reporting Manager: Luke Rattan \(EMP598\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 238.0 Tm (Responsibility: Core Cloud Computing feature implementation, unit testing, and code reviews) Tj
+/F1 9.5 Tf 1 0 0 1 48 224.5 Tm (for CLOUDNEX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 211.0 Tm (- EMP652 Wakeeta Shetty \(Associate Software Engineer, Cloud Computing\) | Project Role:) Tj
+/F1 9.5 Tf 1 0 0 1 48 197.5 Tm (Associate Software Engineer | Project Lead: Luke Rattan \(EMP598\) | Reporting Manager: Luke) Tj
+/F1 9.5 Tf 1 0 0 1 48 184.0 Tm (Rattan \(EMP598\) | Responsibility: Core Cloud Computing feature implementation, unit testing,) Tj
+/F1 9.5 Tf 1 0 0 1 48 170.5 Tm (and code reviews for CLOUDNEX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 157.0 Tm (- EMP670 Shravya Chauhan \(Associate Software Engineer, Cloud Computing\) | Project Role:) Tj
+/F1 9.5 Tf 1 0 0 1 48 143.5 Tm (Associate Software Engineer | Project Lead: Luke Rattan \(EMP598\) | Reporting Manager: Luke) Tj
+/F1 9.5 Tf 1 0 0 1 48 130.0 Tm (Rattan \(EMP598\) | Responsibility: Core Cloud Computing feature implementation, unit testing,) Tj
+/F1 9.5 Tf 1 0 0 1 48 116.5 Tm (and code reviews for CLOUDNEX.) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 5210 >>
+stream
+BT
+/F1 9.5 Tf 1 0 0 1 48 750 Tm (- EMP688 Falguni Datta \(Senior Software Engineer, Cloud Computing\) | Project Role: Senior) Tj
+/F1 9.5 Tf 1 0 0 1 48 736.5 Tm (Software Engineer | Project Lead: Luke Rattan \(EMP598\) | Reporting Manager: Luke Rattan) Tj
+/F1 9.5 Tf 1 0 0 1 48 723.0 Tm (\(EMP598\) | Responsibility: Core Cloud Computing feature implementation, unit testing, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 709.5 Tm (code reviews for CLOUDNEX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 696.0 Tm (- EMP706 Bhavani Sen \(Senior Software Engineer, Cloud Computing\) | Project Role: Senior) Tj
+/F1 9.5 Tf 1 0 0 1 48 682.5 Tm (Software Engineer | Project Lead: Luke Rattan \(EMP598\) | Reporting Manager: Luke Rattan) Tj
+/F1 9.5 Tf 1 0 0 1 48 669.0 Tm (\(EMP598\) | Responsibility: Core Cloud Computing feature implementation, unit testing, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 655.5 Tm (code reviews for CLOUDNEX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 642.0 Tm (- EMP724 Ikshita Bala \(Senior Software Engineer, Cloud Computing\) | Project Role: Senior) Tj
+/F1 9.5 Tf 1 0 0 1 48 628.5 Tm (Software Engineer | Project Lead: Luke Rattan \(EMP598\) | Reporting Manager: Luke Rattan) Tj
+/F1 9.5 Tf 1 0 0 1 48 615.0 Tm (\(EMP598\) | Responsibility: Core Cloud Computing feature implementation, unit testing, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 601.5 Tm (code reviews for CLOUDNEX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 588.0 Tm (- EMP742 Champak Khare \(Software Engineer, Cloud Computing\) | Project Role: Software) Tj
+/F1 9.5 Tf 1 0 0 1 48 574.5 Tm (Engineer | Project Lead: Luke Rattan \(EMP598\) | Reporting Manager: Luke Rattan \(EMP598\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 561.0 Tm (Responsibility: Core Cloud Computing feature implementation, unit testing, and code reviews) Tj
+/F1 9.5 Tf 1 0 0 1 48 547.5 Tm (for CLOUDNEX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 534.0 Tm (- EMP1273 Dalaja Dada \(Senior Software Engineer, DevOps\) | Project Role: DevOps & SRE) Tj
+/F1 9.5 Tf 1 0 0 1 48 520.5 Tm (Engineer | Project Lead: Mohammed Subramaniam \(EMP588\) | Reporting Manager: Nitesh Kohli) Tj
+/F1 9.5 Tf 1 0 0 1 48 507.0 Tm (\(EMP1249\) | Responsibility: CI/CD pipelines, Kubernetes deployment automation, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 493.5 Tm (observability for CLOUDNEX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 480.0 Tm (- EMP1275 Lohit Vaidya \(Senior Software Engineer, DevOps\) | Project Role: DevOps & SRE) Tj
+/F1 9.5 Tf 1 0 0 1 48 466.5 Tm (Engineer | Project Lead: Mohammed Subramaniam \(EMP588\) | Reporting Manager: Ijaya Muni) Tj
+/F1 9.5 Tf 1 0 0 1 48 453.0 Tm (\(EMP1239\) | Responsibility: CI/CD pipelines, Kubernetes deployment automation, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 439.5 Tm (observability for CLOUDNEX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 426.0 Tm (- EMP821 Charita Dugar \(Senior Security Engineer, Cybersecurity\) | Project Role: Security) Tj
+/F1 9.5 Tf 1 0 0 1 48 412.5 Tm (Architect | Project Lead: Mohammed Subramaniam \(EMP588\) | Reporting Manager: Harinakshi) Tj
+/F1 9.5 Tf 1 0 0 1 48 399.0 Tm (Grover \(EMP779\) | Responsibility: Threat modeling, RBAC/zero-trust controls, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 385.5 Tm (vulnerability remediation for CLOUDNEX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 372.0 Tm (- EMP824 Jairaj Iyer \(Senior Security Engineer, Cybersecurity\) | Project Role: Security) Tj
+/F1 9.5 Tf 1 0 0 1 48 358.5 Tm (Architect | Project Lead: Mohammed Subramaniam \(EMP588\) | Reporting Manager: Amara Butala) Tj
+/F1 9.5 Tf 1 0 0 1 48 345.0 Tm (\(EMP782\) | Responsibility: Threat modeling, RBAC/zero-trust controls, and vulnerability) Tj
+/F1 9.5 Tf 1 0 0 1 48 331.5 Tm (remediation for CLOUDNEX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 318.0 Tm (- EMP1158 Faqid Oak \(Senior Software Engineer, Quality Assurance\) | Project Role: QA) Tj
+/F1 9.5 Tf 1 0 0 1 48 304.5 Tm (Automation Lead | Project Lead: Mohammed Subramaniam \(EMP588\) | Reporting Manager: Rohan) Tj
+/F1 9.5 Tf 1 0 0 1 48 291.0 Tm (Narayan \(EMP1102\) | Responsibility: Automated test suites, regression certification, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 277.5 Tm (release quality gates for CLOUDNEX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 264.0 Tm (- EMP1159 Mekhala Narain \(Senior Software Engineer, Quality Assurance\) | Project Role: QA) Tj
+/F1 9.5 Tf 1 0 0 1 48 250.5 Tm (Automation Lead | Project Lead: Mohammed Subramaniam \(EMP588\) | Reporting Manager: Victor) Tj
+/F1 9.5 Tf 1 0 0 1 48 237.0 Tm (Raghavan \(EMP1103\) | Responsibility: Automated test suites, regression certification, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 223.5 Tm (release quality gates for CLOUDNEX.) Tj
+/F2 11.5 Tf 1 0 0 1 48 200.0 Tm (Project SECUREX: SECUREX - Enterprise Cybersecurity Platform) Tj
+/F1 9.5 Tf 1 0 0 1 48 184.0 Tm (Client: Navaratna Healthcare Network | Business Domain: Zero-Trust IAM, SIEM & Threat) Tj
+/F1 9.5 Tf 1 0 0 1 48 170.5 Tm (Intelligence | Status: Active - GA Rollout) Tj
+/F1 9.5 Tf 1 0 0 1 48 157.0 Tm (Timeline: 2023-09-01 to 2025-12-31 | Primary Department: Cybersecurity) Tj
+/F1 9.5 Tf 1 0 0 1 48 143.5 Tm (Description: Unified zero-trust identity gateway, real-time SIEM telemetry engine, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 130.0 Tm (automated compliance auditing platform protecting clinical and patient health records.) Tj
+/F1 9.5 Tf 1 0 0 1 48 116.5 Tm (Technology Stack: Rust, Python, Kafka, Elasticsearch, OpenTelemetry, OPA, Azure Sentinel) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 5289 >>
+stream
+BT
+/F1 9.5 Tf 1 0 0 1 48 750 Tm (Dependencies: CLOUDNEX \(hardened Kubernetes runtime\)) Tj
+/F1 9.5 Tf 1 0 0 1 48 736.5 Tm (Leadership: Project Manager is Kiaan Basu \(EMP761\); Technical Lead is Krishna Bhatnagar) Tj
+/F1 9.5 Tf 1 0 0 1 48 723.0 Tm (\(EMP765\); Team Lead is Rayaan Mangal \(EMP773\).) Tj
+/F1 9.5 Tf 1 0 0 1 48 709.5 Tm (Highest Authority: Department Head Zehaan Babu \(EMP757, Department Head\), reporting to CTO) Tj
+/F1 9.5 Tf 1 0 0 1 48 696.0 Tm (Dr. Anirudh Krishnan \(EMP002\) and CEO Raghavendra Kulkarni \(EMP001\).) Tj
+/F1 9.5 Tf 1 0 0 1 48 682.5 Tm (Team Members & Responsibilities:) Tj
+/F1 9.5 Tf 1 0 0 1 48 669.0 Tm (- EMP761 Kiaan Basu \(Project Manager, Cybersecurity\) | Project Role: Project Manager |) Tj
+/F1 9.5 Tf 1 0 0 1 48 655.5 Tm (Project Lead: Dr. Anirudh Krishnan \(EMP002\) | Reporting Manager: Ishanvi Bir \(EMP758\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 642.0 Tm (Responsibility: End-to-end delivery planning, client stakeholder management, and milestone) Tj
+/F1 9.5 Tf 1 0 0 1 48 628.5 Tm (governance.) Tj
+/F1 9.5 Tf 1 0 0 1 48 615.0 Tm (- EMP765 Krishna Bhatnagar \(Security Architect, Cybersecurity\) | Project Role: Technical) Tj
+/F1 9.5 Tf 1 0 0 1 48 601.5 Tm (Lead | Project Lead: Kiaan Basu \(EMP761\) | Reporting Manager: Kiaan Basu \(EMP761\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 588.0 Tm (Responsibility: System architecture, technical design reviews, and cross-squad integration) Tj
+/F1 9.5 Tf 1 0 0 1 48 574.5 Tm (standards.) Tj
+/F1 9.5 Tf 1 0 0 1 48 561.0 Tm (- EMP773 Rayaan Mangal \(Team Lead, Cybersecurity\) | Project Role: Team Lead | Project Lead:) Tj
+/F1 9.5 Tf 1 0 0 1 48 547.5 Tm (Krishna Bhatnagar \(EMP765\) | Reporting Manager: Krishna Bhatnagar \(EMP765\) | Responsibility:) Tj
+/F1 9.5 Tf 1 0 0 1 48 534.0 Tm (Daily sprint execution, code quality, and engineering task coordination.) Tj
+/F1 9.5 Tf 1 0 0 1 48 520.5 Tm (- EMP787 Falak Merchant \(Senior Security Engineer, Cybersecurity\) | Project Role: Senior) Tj
+/F1 9.5 Tf 1 0 0 1 48 507.0 Tm (Security Engineer | Project Lead: Rayaan Mangal \(EMP773\) | Reporting Manager: Rayaan Mangal) Tj
+/F1 9.5 Tf 1 0 0 1 48 493.5 Tm (\(EMP773\) | Responsibility: Core Cybersecurity feature implementation, unit testing, and code) Tj
+/F1 9.5 Tf 1 0 0 1 48 480.0 Tm (reviews for SECUREX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 466.5 Tm (- EMP801 Leela Bali \(Security Analyst, Cybersecurity\) | Project Role: Security Analyst |) Tj
+/F1 9.5 Tf 1 0 0 1 48 453.0 Tm (Project Lead: Rayaan Mangal \(EMP773\) | Reporting Manager: Rayaan Mangal \(EMP773\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 439.5 Tm (Responsibility: Core Cybersecurity feature implementation, unit testing, and code reviews) Tj
+/F1 9.5 Tf 1 0 0 1 48 426.0 Tm (for SECUREX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 412.5 Tm (- EMP815 Ryan Das \(Senior Security Engineer, Cybersecurity\) | Project Role: Senior Security) Tj
+/F1 9.5 Tf 1 0 0 1 48 399.0 Tm (Engineer | Project Lead: Rayaan Mangal \(EMP773\) | Reporting Manager: Rayaan Mangal \(EMP773\)) Tj
+/F1 9.5 Tf 1 0 0 1 48 385.5 Tm (| Responsibility: Core Cybersecurity feature implementation, unit testing, and code reviews) Tj
+/F1 9.5 Tf 1 0 0 1 48 372.0 Tm (for SECUREX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 358.5 Tm (- EMP829 Gabriel Bhatti \(Senior Security Engineer, Cybersecurity\) | Project Role: Senior) Tj
+/F1 9.5 Tf 1 0 0 1 48 345.0 Tm (Security Engineer | Project Lead: Rayaan Mangal \(EMP773\) | Reporting Manager: Rayaan Mangal) Tj
+/F1 9.5 Tf 1 0 0 1 48 331.5 Tm (\(EMP773\) | Responsibility: Core Cybersecurity feature implementation, unit testing, and code) Tj
+/F1 9.5 Tf 1 0 0 1 48 318.0 Tm (reviews for SECUREX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 304.5 Tm (- EMP843 Ekantika Kar \(Security Analyst, Cybersecurity\) | Project Role: Security Analyst |) Tj
+/F1 9.5 Tf 1 0 0 1 48 291.0 Tm (Project Lead: Rayaan Mangal \(EMP773\) | Reporting Manager: Rayaan Mangal \(EMP773\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 277.5 Tm (Responsibility: Core Cybersecurity feature implementation, unit testing, and code reviews) Tj
+/F1 9.5 Tf 1 0 0 1 48 264.0 Tm (for SECUREX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 250.5 Tm (- EMP857 Chasmum Subramanian \(Security Analyst, Cybersecurity\) | Project Role: Security) Tj
+/F1 9.5 Tf 1 0 0 1 48 237.0 Tm (Analyst | Project Lead: Rayaan Mangal \(EMP773\) | Reporting Manager: Rayaan Mangal \(EMP773\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 223.5 Tm (Responsibility: Core Cybersecurity feature implementation, unit testing, and code reviews) Tj
+/F1 9.5 Tf 1 0 0 1 48 210.0 Tm (for SECUREX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 196.5 Tm (- EMP871 Amara Sengupta \(Senior Security Engineer, Cybersecurity\) | Project Role: Senior) Tj
+/F1 9.5 Tf 1 0 0 1 48 183.0 Tm (Security Engineer | Project Lead: Rayaan Mangal \(EMP773\) | Reporting Manager: Rayaan Mangal) Tj
+/F1 9.5 Tf 1 0 0 1 48 169.5 Tm (\(EMP773\) | Responsibility: Core Cybersecurity feature implementation, unit testing, and code) Tj
+/F1 9.5 Tf 1 0 0 1 48 156.0 Tm (reviews for SECUREX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 142.5 Tm (- EMP885 Ira Bava \(Senior Security Engineer, Cybersecurity\) | Project Role: Senior Security) Tj
+/F1 9.5 Tf 1 0 0 1 48 129.0 Tm (Engineer | Project Lead: Rayaan Mangal \(EMP773\) | Reporting Manager: Rayaan Mangal \(EMP773\)) Tj
+/F1 9.5 Tf 1 0 0 1 48 115.5 Tm (| Responsibility: Core Cybersecurity feature implementation, unit testing, and code reviews) Tj
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 5076 >>
+stream
+BT
+/F1 9.5 Tf 1 0 0 1 48 750 Tm (for SECUREX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 736.5 Tm (- EMP651 Faqid Goel \(Senior Software Engineer, Cloud Computing\) | Project Role: Cloud) Tj
+/F1 9.5 Tf 1 0 0 1 48 723.0 Tm (Computing Specialist | Project Lead: Krishna Bhatnagar \(EMP765\) | Reporting Manager:) Tj
+/F1 9.5 Tf 1 0 0 1 48 709.5 Tm (Bhanumati Sur \(EMP615\) | Responsibility: Domain integration and compliance alignment for) Tj
+/F1 9.5 Tf 1 0 0 1 48 696.0 Tm (SECUREX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 682.5 Tm (- EMP653 Saumya Naidu \(Senior Software Engineer, Cloud Computing\) | Project Role: Cloud) Tj
+/F1 9.5 Tf 1 0 0 1 48 669.0 Tm (Computing Specialist | Project Lead: Krishna Bhatnagar \(EMP765\) | Reporting Manager: Ekaraj) Tj
+/F1 9.5 Tf 1 0 0 1 48 655.5 Tm (Dhar \(EMP599\) | Responsibility: Domain integration and compliance alignment for SECUREX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 642.0 Tm (- EMP1296 Tanvi Tandon \(Senior Software Engineer, DevOps\) | Project Role: DevOps & SRE) Tj
+/F1 9.5 Tf 1 0 0 1 48 628.5 Tm (Engineer | Project Lead: Krishna Bhatnagar \(EMP765\) | Reporting Manager: Hemal Chopra) Tj
+/F1 9.5 Tf 1 0 0 1 48 615.0 Tm (\(EMP1248\) | Responsibility: CI/CD pipelines, Kubernetes deployment automation, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 601.5 Tm (observability for SECUREX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 588.0 Tm (- EMP1299 Jeevika Barman \(Senior Software Engineer, DevOps\) | Project Role: DevOps & SRE) Tj
+/F1 9.5 Tf 1 0 0 1 48 574.5 Tm (Engineer | Project Lead: Krishna Bhatnagar \(EMP765\) | Reporting Manager: Ijaya Muni) Tj
+/F1 9.5 Tf 1 0 0 1 48 561.0 Tm (\(EMP1239\) | Responsibility: CI/CD pipelines, Kubernetes deployment automation, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 547.5 Tm (observability for SECUREX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 534.0 Tm (- EMP1165 Frederick Merchant \(Senior Software Engineer, Quality Assurance\) | Project Role:) Tj
+/F1 9.5 Tf 1 0 0 1 48 520.5 Tm (QA Automation Lead | Project Lead: Krishna Bhatnagar \(EMP765\) | Reporting Manager: Logan) Tj
+/F1 9.5 Tf 1 0 0 1 48 507.0 Tm (Suresh \(EMP1109\) | Responsibility: Automated test suites, regression certification, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 493.5 Tm (release quality gates for SECUREX.) Tj
+/F1 9.5 Tf 1 0 0 1 48 480.0 Tm (- EMP1168 Mitesh Rai \(Senior Software Engineer, Quality Assurance\) | Project Role: QA) Tj
+/F1 9.5 Tf 1 0 0 1 48 466.5 Tm (Automation Lead | Project Lead: Krishna Bhatnagar \(EMP765\) | Reporting Manager: Chanakya) Tj
+/F1 9.5 Tf 1 0 0 1 48 453.0 Tm (Ahuja \(EMP1112\) | Responsibility: Automated test suites, regression certification, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 439.5 Tm (release quality gates for SECUREX.) Tj
+/F2 11.5 Tf 1 0 0 1 48 416.0 Tm (Project DATAPULSE: DATAPULSE - Data Analytics and Engineering Platform) Tj
+/F1 9.5 Tf 1 0 0 1 48 400.0 Tm (Client: Suryodaya Retail India Ltd. | Business Domain: Real-Time Lakehouse & BI Telemetry |) Tj
+/F1 9.5 Tf 1 0 0 1 48 386.5 Tm (Status: Active - Optimization & Feature Store) Tj
+/F1 9.5 Tf 1 0 0 1 48 373.0 Tm (Timeline: 2024-05-01 to 2026-09-30 | Primary Department: Data Engineering) Tj
+/F1 9.5 Tf 1 0 0 1 48 359.5 Tm (Description: Petabyte-scale real-time lakehouse platform unifying omnichannel POS,) Tj
+/F1 9.5 Tf 1 0 0 1 48 346.0 Tm (inventory, and supply chain streams with automated dbt transformations and ML feature) Tj
+/F1 9.5 Tf 1 0 0 1 48 332.5 Tm (stores.) Tj
+/F1 9.5 Tf 1 0 0 1 48 319.0 Tm (Technology Stack: Apache Spark, Apache Iceberg, Kafka, dbt, Airflow, Snowflake, Python) Tj
+/F1 9.5 Tf 1 0 0 1 48 305.5 Tm (Dependencies: CLOUDNEX \(managed EKS & object storage infrastructure\)) Tj
+/F1 9.5 Tf 1 0 0 1 48 292.0 Tm (Leadership: Project Manager is Yashica Upadhyay \(EMP912\); Technical Lead is Urvi Lanka) Tj
+/F1 9.5 Tf 1 0 0 1 48 278.5 Tm (\(EMP918\); Team Lead is Yachana Sinha \(EMP928\).) Tj
+/F1 9.5 Tf 1 0 0 1 48 265.0 Tm (Highest Authority: Department Head Tanmayi Dixit \(EMP907, Department Head\), reporting to CTO) Tj
+/F1 9.5 Tf 1 0 0 1 48 251.5 Tm (Dr. Anirudh Krishnan \(EMP002\) and CEO Raghavendra Kulkarni \(EMP001\).) Tj
+/F1 9.5 Tf 1 0 0 1 48 238.0 Tm (Team Members & Responsibilities:) Tj
+/F1 9.5 Tf 1 0 0 1 48 224.5 Tm (- EMP912 Yashica Upadhyay \(Project Manager, Data Engineering\) | Project Role: Project) Tj
+/F1 9.5 Tf 1 0 0 1 48 211.0 Tm (Manager | Project Lead: Dr. Anirudh Krishnan \(EMP002\) | Reporting Manager: Yutika Dey) Tj
+/F1 9.5 Tf 1 0 0 1 48 197.5 Tm (\(EMP908\) | Responsibility: End-to-end delivery planning, client stakeholder management, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 184.0 Tm (milestone governance.) Tj
+/F1 9.5 Tf 1 0 0 1 48 170.5 Tm (- EMP918 Urvi Lanka \(Technical Lead, Data Engineering\) | Project Role: Technical Lead |) Tj
+/F1 9.5 Tf 1 0 0 1 48 157.0 Tm (Project Lead: Yashica Upadhyay \(EMP912\) | Reporting Manager: Yashica Upadhyay \(EMP912\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 143.5 Tm (Responsibility: System architecture, technical design reviews, and cross-squad integration) Tj
+/F1 9.5 Tf 1 0 0 1 48 130.0 Tm (standards.) Tj
+/F1 9.5 Tf 1 0 0 1 48 116.5 Tm (- EMP928 Yachana Sinha \(Team Lead, Data Engineering\) | Project Role: Team Lead | Project) Tj
+ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 5451 >>
+stream
+BT
+/F1 9.5 Tf 1 0 0 1 48 750 Tm (Lead: Urvi Lanka \(EMP918\) | Reporting Manager: Urvi Lanka \(EMP918\) | Responsibility: Daily) Tj
+/F1 9.5 Tf 1 0 0 1 48 736.5 Tm (sprint execution, code quality, and engineering task coordination.) Tj
+/F1 9.5 Tf 1 0 0 1 48 723.0 Tm (- EMP946 Brijesh Mani \(Senior Software Engineer, Data Engineering\) | Project Role: Senior) Tj
+/F1 9.5 Tf 1 0 0 1 48 709.5 Tm (Software Engineer | Project Lead: Yachana Sinha \(EMP928\) | Reporting Manager: Yachana Sinha) Tj
+/F1 9.5 Tf 1 0 0 1 48 696.0 Tm (\(EMP928\) | Responsibility: Core Data Engineering feature implementation, unit testing, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 682.5 Tm (code reviews for DATAPULSE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 669.0 Tm (- EMP964 Daniel Chakraborty \(Senior Software Engineer, Data Engineering\) | Project Role:) Tj
+/F1 9.5 Tf 1 0 0 1 48 655.5 Tm (Senior Software Engineer | Project Lead: Yachana Sinha \(EMP928\) | Reporting Manager: Yachana) Tj
+/F1 9.5 Tf 1 0 0 1 48 642.0 Tm (Sinha \(EMP928\) | Responsibility: Core Data Engineering feature implementation, unit testing,) Tj
+/F1 9.5 Tf 1 0 0 1 48 628.5 Tm (and code reviews for DATAPULSE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 615.0 Tm (- EMP982 Parth Ravi \(Software Engineer, Data Engineering\) | Project Role: Software Engineer) Tj
+/F1 9.5 Tf 1 0 0 1 48 601.5 Tm (| Project Lead: Yachana Sinha \(EMP928\) | Reporting Manager: Yachana Sinha \(EMP928\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 588.0 Tm (Responsibility: Core Data Engineering feature implementation, unit testing, and code reviews) Tj
+/F1 9.5 Tf 1 0 0 1 48 574.5 Tm (for DATAPULSE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 561.0 Tm (- EMP1000 Timothy Kanda \(Senior Software Engineer, Data Engineering\) | Project Role: Senior) Tj
+/F1 9.5 Tf 1 0 0 1 48 547.5 Tm (Software Engineer | Project Lead: Yachana Sinha \(EMP928\) | Reporting Manager: Yachana Sinha) Tj
+/F1 9.5 Tf 1 0 0 1 48 534.0 Tm (\(EMP928\) | Responsibility: Core Data Engineering feature implementation, unit testing, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 520.5 Tm (code reviews for DATAPULSE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 507.0 Tm (- EMP1018 Yochana Sagar \(Senior Software Engineer, Data Engineering\) | Project Role: Senior) Tj
+/F1 9.5 Tf 1 0 0 1 48 493.5 Tm (Software Engineer | Project Lead: Yachana Sinha \(EMP928\) | Reporting Manager: Yachana Sinha) Tj
+/F1 9.5 Tf 1 0 0 1 48 480.0 Tm (\(EMP928\) | Responsibility: Core Data Engineering feature implementation, unit testing, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 466.5 Tm (code reviews for DATAPULSE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 453.0 Tm (- EMP1036 Maya Wadhwa \(Software Engineer, Data Engineering\) | Project Role: Software) Tj
+/F1 9.5 Tf 1 0 0 1 48 439.5 Tm (Engineer | Project Lead: Yachana Sinha \(EMP928\) | Reporting Manager: Yachana Sinha \(EMP928\)) Tj
+/F1 9.5 Tf 1 0 0 1 48 426.0 Tm (| Responsibility: Core Data Engineering feature implementation, unit testing, and code) Tj
+/F1 9.5 Tf 1 0 0 1 48 412.5 Tm (reviews for DATAPULSE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 399.0 Tm (- EMP1054 Logan Thakur \(Senior Software Engineer, Data Engineering\) | Project Role: Senior) Tj
+/F1 9.5 Tf 1 0 0 1 48 385.5 Tm (Software Engineer | Project Lead: Yachana Sinha \(EMP928\) | Reporting Manager: Yachana Sinha) Tj
+/F1 9.5 Tf 1 0 0 1 48 372.0 Tm (\(EMP928\) | Responsibility: Core Data Engineering feature implementation, unit testing, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 358.5 Tm (code reviews for DATAPULSE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 345.0 Tm (- EMP1072 Dalbir Sachar \(Software Engineer, Data Engineering\) | Project Role: Software) Tj
+/F1 9.5 Tf 1 0 0 1 48 331.5 Tm (Engineer | Project Lead: Yachana Sinha \(EMP928\) | Reporting Manager: Yachana Sinha \(EMP928\)) Tj
+/F1 9.5 Tf 1 0 0 1 48 318.0 Tm (| Responsibility: Core Data Engineering feature implementation, unit testing, and code) Tj
+/F1 9.5 Tf 1 0 0 1 48 304.5 Tm (reviews for DATAPULSE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 291.0 Tm (- EMP111 Saanvi Chaudhari \(Senior Software Engineer, Artificial Intelligence and Machine) Tj
+/F1 9.5 Tf 1 0 0 1 48 277.5 Tm (Learning\) | Project Role: Artificial Intelligence and Machine Learning Specialist | Project) Tj
+/F1 9.5 Tf 1 0 0 1 48 264.0 Tm (Lead: Urvi Lanka \(EMP918\) | Reporting Manager: Adya Sangha \(EMP051\) | Responsibility: Domain) Tj
+/F1 9.5 Tf 1 0 0 1 48 250.5 Tm (integration and compliance alignment for DATAPULSE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 237.0 Tm (- EMP112 Chandresh Zachariah \(Senior Software Engineer, Artificial Intelligence and Machine) Tj
+/F1 9.5 Tf 1 0 0 1 48 223.5 Tm (Learning\) | Project Role: Artificial Intelligence and Machine Learning Specialist | Project) Tj
+/F1 9.5 Tf 1 0 0 1 48 210.0 Tm (Lead: Urvi Lanka \(EMP918\) | Reporting Manager: Mohini Pathak \(EMP052\) | Responsibility:) Tj
+/F1 9.5 Tf 1 0 0 1 48 196.5 Tm (Domain integration and compliance alignment for DATAPULSE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 183.0 Tm (- EMP1310 Samuel Bhargava \(Senior Software Engineer, DevOps\) | Project Role: DevOps & SRE) Tj
+/F1 9.5 Tf 1 0 0 1 48 169.5 Tm (Engineer | Project Lead: Urvi Lanka \(EMP918\) | Reporting Manager: Zaitra Ghosh \(EMP1250\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 156.0 Tm (Responsibility: CI/CD pipelines, Kubernetes deployment automation, and observability for) Tj
+/F1 9.5 Tf 1 0 0 1 48 142.5 Tm (DATAPULSE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 129.0 Tm (- EMP1315 Amara Varkey \(Senior Software Engineer, DevOps\) | Project Role: DevOps & SRE) Tj
+/F1 9.5 Tf 1 0 0 1 48 115.5 Tm (Engineer | Project Lead: Urvi Lanka \(EMP918\) | Reporting Manager: Vamakshi Chatterjee) Tj
+ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 5199 >>
+stream
+BT
+/F1 9.5 Tf 1 0 0 1 48 750 Tm (\(EMP1243\) | Responsibility: CI/CD pipelines, Kubernetes deployment automation, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 736.5 Tm (observability for DATAPULSE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 723.0 Tm (- EMP1187 Amruta Mitra \(Senior Software Engineer, Quality Assurance\) | Project Role: QA) Tj
+/F1 9.5 Tf 1 0 0 1 48 709.5 Tm (Automation Lead | Project Lead: Urvi Lanka \(EMP918\) | Reporting Manager: Victor Raghavan) Tj
+/F1 9.5 Tf 1 0 0 1 48 696.0 Tm (\(EMP1103\) | Responsibility: Automated test suites, regression certification, and release) Tj
+/F1 9.5 Tf 1 0 0 1 48 682.5 Tm (quality gates for DATAPULSE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 669.0 Tm (- EMP1188 Amrita Tailor \(Senior Software Engineer, Quality Assurance\) | Project Role: QA) Tj
+/F1 9.5 Tf 1 0 0 1 48 655.5 Tm (Automation Lead | Project Lead: Urvi Lanka \(EMP918\) | Reporting Manager: Yatan Tata) Tj
+/F1 9.5 Tf 1 0 0 1 48 642.0 Tm (\(EMP1104\) | Responsibility: Automated test suites, regression certification, and release) Tj
+/F1 9.5 Tf 1 0 0 1 48 628.5 Tm (quality gates for DATAPULSE.) Tj
+/F2 11.5 Tf 1 0 0 1 48 605.0 Tm (Project FINEDGE: FINEDGE - Financial Technology Solutions) Tj
+/F1 9.5 Tf 1 0 0 1 48 589.0 Tm (Client: Samriddhi Cooperative Bank | Business Domain: Core Payments, UPI Switching &) Tj
+/F1 9.5 Tf 1 0 0 1 48 575.5 Tm (Regulatory Engine | Status: Active - UAT & Compliance Audit) Tj
+/F1 9.5 Tf 1 0 0 1 48 562.0 Tm (Timeline: 2024-07-01 to 2026-12-31 | Primary Department: Software Development) Tj
+/F1 9.5 Tf 1 0 0 1 48 548.5 Tm (Description: High-throughput ISO-20022 payment settlement engine, real-time UPI) Tj
+/F1 9.5 Tf 1 0 0 1 48 535.0 Tm (reconciliation hub, and automated RBI regulatory reporting suite.) Tj
+/F1 9.5 Tf 1 0 0 1 48 521.5 Tm (Technology Stack: Java, Spring Boot, PostgreSQL, Redis, Kafka, React, TypeScript) Tj
+/F1 9.5 Tf 1 0 0 1 48 508.0 Tm (Dependencies: SECUREX \(PCI-DSS & fraud detection\), DATAPULSE \(transaction analytics\)) Tj
+/F1 9.5 Tf 1 0 0 1 48 494.5 Tm (Leadership: Project Manager is Manbir Ahluwalia \(EMP229\); Technical Lead is Aradhana Verma) Tj
+/F1 9.5 Tf 1 0 0 1 48 481.0 Tm (\(EMP241\); Team Lead is Noah Sibal \(EMP265\).) Tj
+/F1 9.5 Tf 1 0 0 1 48 467.5 Tm (Highest Authority: Department Head Rushil Din \(EMP222, Department Head\), reporting to CTO) Tj
+/F1 9.5 Tf 1 0 0 1 48 454.0 Tm (Dr. Anirudh Krishnan \(EMP002\) and CEO Raghavendra Kulkarni \(EMP001\).) Tj
+/F1 9.5 Tf 1 0 0 1 48 440.5 Tm (Team Members & Responsibilities:) Tj
+/F1 9.5 Tf 1 0 0 1 48 427.0 Tm (- EMP229 Manbir Ahluwalia \(Project Manager, Software Development\) | Project Role: Project) Tj
+/F1 9.5 Tf 1 0 0 1 48 413.5 Tm (Manager | Project Lead: Dr. Anirudh Krishnan \(EMP002\) | Reporting Manager: Aryan Batra) Tj
+/F1 9.5 Tf 1 0 0 1 48 400.0 Tm (\(EMP223\) | Responsibility: End-to-end delivery planning, client stakeholder management, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 386.5 Tm (milestone governance.) Tj
+/F1 9.5 Tf 1 0 0 1 48 373.0 Tm (- EMP241 Aradhana Verma \(Technical Lead, Software Development\) | Project Role: Technical) Tj
+/F1 9.5 Tf 1 0 0 1 48 359.5 Tm (Lead | Project Lead: Manbir Ahluwalia \(EMP229\) | Reporting Manager: Manbir Ahluwalia) Tj
+/F1 9.5 Tf 1 0 0 1 48 346.0 Tm (\(EMP229\) | Responsibility: System architecture, technical design reviews, and cross-squad) Tj
+/F1 9.5 Tf 1 0 0 1 48 332.5 Tm (integration standards.) Tj
+/F1 9.5 Tf 1 0 0 1 48 319.0 Tm (- EMP265 Noah Sibal \(Team Lead, Software Development\) | Project Role: Team Lead | Project) Tj
+/F1 9.5 Tf 1 0 0 1 48 305.5 Tm (Lead: Aradhana Verma \(EMP241\) | Reporting Manager: Aradhana Verma \(EMP241\) | Responsibility:) Tj
+/F1 9.5 Tf 1 0 0 1 48 292.0 Tm (Daily sprint execution, code quality, and engineering task coordination.) Tj
+/F1 9.5 Tf 1 0 0 1 48 278.5 Tm (- EMP301 Hitesh Sant \(Senior Software Engineer, Software Development\) | Project Role: Senior) Tj
+/F1 9.5 Tf 1 0 0 1 48 265.0 Tm (Software Engineer | Project Lead: Noah Sibal \(EMP265\) | Reporting Manager: Noah Sibal) Tj
+/F1 9.5 Tf 1 0 0 1 48 251.5 Tm (\(EMP265\) | Responsibility: Core Software Development feature implementation, unit testing,) Tj
+/F1 9.5 Tf 1 0 0 1 48 238.0 Tm (and code reviews for FINEDGE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 224.5 Tm (- EMP337 Aradhana Vohra \(Software Engineer, Software Development\) | Project Role: Software) Tj
+/F1 9.5 Tf 1 0 0 1 48 211.0 Tm (Engineer | Project Lead: Noah Sibal \(EMP265\) | Reporting Manager: Noah Sibal \(EMP265\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 197.5 Tm (Responsibility: Core Software Development feature implementation, unit testing, and code) Tj
+/F1 9.5 Tf 1 0 0 1 48 184.0 Tm (reviews for FINEDGE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 170.5 Tm (- EMP373 Vivaan Lalla \(Senior Software Engineer, Software Development\) | Project Role:) Tj
+/F1 9.5 Tf 1 0 0 1 48 157.0 Tm (Senior Software Engineer | Project Lead: Noah Sibal \(EMP265\) | Reporting Manager: Noah Sibal) Tj
+/F1 9.5 Tf 1 0 0 1 48 143.5 Tm (\(EMP265\) | Responsibility: Core Software Development feature implementation, unit testing,) Tj
+/F1 9.5 Tf 1 0 0 1 48 130.0 Tm (and code reviews for FINEDGE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 116.5 Tm (- EMP409 Wishi Sathe \(Senior Software Engineer, Software Development\) | Project Role: Senior) Tj
+ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 5323 >>
+stream
+BT
+/F1 9.5 Tf 1 0 0 1 48 750 Tm (Software Engineer | Project Lead: Noah Sibal \(EMP265\) | Reporting Manager: Noah Sibal) Tj
+/F1 9.5 Tf 1 0 0 1 48 736.5 Tm (\(EMP265\) | Responsibility: Core Software Development feature implementation, unit testing,) Tj
+/F1 9.5 Tf 1 0 0 1 48 723.0 Tm (and code reviews for FINEDGE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 709.5 Tm (- EMP445 Harish Vora \(Software Engineer, Software Development\) | Project Role: Software) Tj
+/F1 9.5 Tf 1 0 0 1 48 696.0 Tm (Engineer | Project Lead: Noah Sibal \(EMP265\) | Reporting Manager: Noah Sibal \(EMP265\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 682.5 Tm (Responsibility: Core Software Development feature implementation, unit testing, and code) Tj
+/F1 9.5 Tf 1 0 0 1 48 669.0 Tm (reviews for FINEDGE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 655.5 Tm (- EMP481 Jagrati Merchant \(Software Engineer, Software Development\) | Project Role: Software) Tj
+/F1 9.5 Tf 1 0 0 1 48 642.0 Tm (Engineer | Project Lead: Noah Sibal \(EMP265\) | Reporting Manager: Noah Sibal \(EMP265\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 628.5 Tm (Responsibility: Core Software Development feature implementation, unit testing, and code) Tj
+/F1 9.5 Tf 1 0 0 1 48 615.0 Tm (reviews for FINEDGE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 601.5 Tm (- EMP517 Jack Chatterjee \(Senior Software Engineer, Software Development\) | Project Role:) Tj
+/F1 9.5 Tf 1 0 0 1 48 588.0 Tm (Senior Software Engineer | Project Lead: Noah Sibal \(EMP265\) | Reporting Manager: Noah Sibal) Tj
+/F1 9.5 Tf 1 0 0 1 48 574.5 Tm (\(EMP265\) | Responsibility: Core Software Development feature implementation, unit testing,) Tj
+/F1 9.5 Tf 1 0 0 1 48 561.0 Tm (and code reviews for FINEDGE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 547.5 Tm (- EMP553 Ikbal Seth \(Associate Software Engineer, Software Development\) | Project Role:) Tj
+/F1 9.5 Tf 1 0 0 1 48 534.0 Tm (Associate Software Engineer | Project Lead: Noah Sibal \(EMP265\) | Reporting Manager: Noah) Tj
+/F1 9.5 Tf 1 0 0 1 48 520.5 Tm (Sibal \(EMP265\) | Responsibility: Core Software Development feature implementation, unit) Tj
+/F1 9.5 Tf 1 0 0 1 48 507.0 Tm (testing, and code reviews for FINEDGE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 493.5 Tm (- EMP846 Zashil Hegde \(Senior Security Engineer, Cybersecurity\) | Project Role: Security) Tj
+/F1 9.5 Tf 1 0 0 1 48 480.0 Tm (Architect | Project Lead: Aradhana Verma \(EMP241\) | Reporting Manager: Jeet Pillai \(EMP776\)) Tj
+/F1 9.5 Tf 1 0 0 1 48 466.5 Tm (| Responsibility: Threat modeling, RBAC/zero-trust controls, and vulnerability remediation) Tj
+/F1 9.5 Tf 1 0 0 1 48 453.0 Tm (for FINEDGE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 439.5 Tm (- EMP847 Anvi Dass \(Senior Security Engineer, Cybersecurity\) | Project Role: Security) Tj
+/F1 9.5 Tf 1 0 0 1 48 426.0 Tm (Architect | Project Lead: Aradhana Verma \(EMP241\) | Reporting Manager: Rajeshri Ratta) Tj
+/F1 9.5 Tf 1 0 0 1 48 412.5 Tm (\(EMP777\) | Responsibility: Threat modeling, RBAC/zero-trust controls, and vulnerability) Tj
+/F1 9.5 Tf 1 0 0 1 48 399.0 Tm (remediation for FINEDGE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 385.5 Tm (- EMP1037 Joshua Kapoor \(Senior Software Engineer, Data Engineering\) | Project Role: Data) Tj
+/F1 9.5 Tf 1 0 0 1 48 372.0 Tm (Pipeline Engineer | Project Lead: Aradhana Verma \(EMP241\) | Reporting Manager: David Devi) Tj
+/F1 9.5 Tf 1 0 0 1 48 358.5 Tm (\(EMP929\) | Responsibility: ETL/streaming ingestion, schema governance, and analytical) Tj
+/F1 9.5 Tf 1 0 0 1 48 345.0 Tm (pipelines for FINEDGE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 331.5 Tm (- EMP1040 Panini Wali \(Senior Software Engineer, Data Engineering\) | Project Role: Data) Tj
+/F1 9.5 Tf 1 0 0 1 48 318.0 Tm (Pipeline Engineer | Project Lead: Aradhana Verma \(EMP241\) | Reporting Manager: Krisha Murthy) Tj
+/F1 9.5 Tf 1 0 0 1 48 304.5 Tm (\(EMP932\) | Responsibility: ETL/streaming ingestion, schema governance, and analytical) Tj
+/F1 9.5 Tf 1 0 0 1 48 291.0 Tm (pipelines for FINEDGE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 277.5 Tm (- EMP1209 Avni Ramaswamy \(Senior Software Engineer, Quality Assurance\) | Project Role: QA) Tj
+/F1 9.5 Tf 1 0 0 1 48 264.0 Tm (Automation Lead | Project Lead: Aradhana Verma \(EMP241\) | Reporting Manager: Bahadurjit) Tj
+/F1 9.5 Tf 1 0 0 1 48 250.5 Tm (Borde \(EMP1111\) | Responsibility: Automated test suites, regression certification, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 237.0 Tm (release quality gates for FINEDGE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 223.5 Tm (- EMP1214 Bishakha Biswas \(Senior Software Engineer, Quality Assurance\) | Project Role: QA) Tj
+/F1 9.5 Tf 1 0 0 1 48 210.0 Tm (Automation Lead | Project Lead: Aradhana Verma \(EMP241\) | Reporting Manager: Rohan Narayan) Tj
+/F1 9.5 Tf 1 0 0 1 48 196.5 Tm (\(EMP1102\) | Responsibility: Automated test suites, regression certification, and release) Tj
+/F1 9.5 Tf 1 0 0 1 48 183.0 Tm (quality gates for FINEDGE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 169.5 Tm (- EMP1432 Urmi Patla \(Senior Financial Analyst, Finance and Administration\) | Project Role:) Tj
+/F1 9.5 Tf 1 0 0 1 48 156.0 Tm (Finance and Administration Specialist | Project Lead: Aradhana Verma \(EMP241\) | Reporting) Tj
+/F1 9.5 Tf 1 0 0 1 48 142.5 Tm (Manager: Jhalak Dugar \(EMP1426\) | Responsibility: Domain integration and compliance) Tj
+/F1 9.5 Tf 1 0 0 1 48 129.0 Tm (alignment for FINEDGE.) Tj
+/F1 9.5 Tf 1 0 0 1 48 115.5 Tm (- EMP1437 Omaja Nagarajan \(Senior Financial Analyst, Finance and Administration\) | Project) Tj
+ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Length 5197 >>
+stream
+BT
+/F1 9.5 Tf 1 0 0 1 48 750 Tm (Role: Finance and Administration Specialist | Project Lead: Aradhana Verma \(EMP241\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 736.5 Tm (Reporting Manager: Yash Batra \(EMP1431\) | Responsibility: Domain integration and compliance) Tj
+/F1 9.5 Tf 1 0 0 1 48 723.0 Tm (alignment for FINEDGE.) Tj
+/F2 11.5 Tf 1 0 0 1 48 699.5 Tm (Project NEXUS-ERP: NEXUS-ERP - Enterprise Resource & Workforce Platform) Tj
+/F1 9.5 Tf 1 0 0 1 48 683.5 Tm (Client: Kaveri Manufacturing Systems Ltd. | Business Domain: Enterprise SaaS & Workforce) Tj
+/F1 9.5 Tf 1 0 0 1 48 670.0 Tm (Automation | Status: Completed - Maintenance & Support) Tj
+/F1 9.5 Tf 1 0 0 1 48 656.5 Tm (Timeline: 2023-02-01 to 2025-04-30 | Primary Department: Software Development) Tj
+/F1 9.5 Tf 1 0 0 1 48 643.0 Tm (Description: Modern modular ERP platform covering multi-plant procurement, workforce) Tj
+/F1 9.5 Tf 1 0 0 1 48 629.5 Tm (scheduling, HRMS workflows, and financial ledger consolidation.) Tj
+/F1 9.5 Tf 1 0 0 1 48 616.0 Tm (Technology Stack: TypeScript, Next.js, Node.js, PostgreSQL, GraphQL, Docker, AWS) Tj
+/F1 9.5 Tf 1 0 0 1 48 602.5 Tm (Dependencies: CLOUDNEX \(CI/CD & container orchestration\)) Tj
+/F1 9.5 Tf 1 0 0 1 48 589.0 Tm (Leadership: Project Manager is Hredhaan Sandal \(EMP230\); Technical Lead is Vedhika Khare) Tj
+/F1 9.5 Tf 1 0 0 1 48 575.5 Tm (\(EMP242\); Team Lead is Joshua Walla \(EMP266\).) Tj
+/F1 9.5 Tf 1 0 0 1 48 562.0 Tm (Highest Authority: Department Head Rushil Din \(EMP222, Department Head\), reporting to CTO) Tj
+/F1 9.5 Tf 1 0 0 1 48 548.5 Tm (Dr. Anirudh Krishnan \(EMP002\) and CEO Raghavendra Kulkarni \(EMP001\).) Tj
+/F1 9.5 Tf 1 0 0 1 48 535.0 Tm (Team Members & Responsibilities:) Tj
+/F1 9.5 Tf 1 0 0 1 48 521.5 Tm (- EMP230 Hredhaan Sandal \(Project Manager, Software Development\) | Project Role: Project) Tj
+/F1 9.5 Tf 1 0 0 1 48 508.0 Tm (Manager | Project Lead: Dr. Anirudh Krishnan \(EMP002\) | Reporting Manager: Yash Soman) Tj
+/F1 9.5 Tf 1 0 0 1 48 494.5 Tm (\(EMP224\) | Responsibility: End-to-end delivery planning, client stakeholder management, and) Tj
+/F1 9.5 Tf 1 0 0 1 48 481.0 Tm (milestone governance.) Tj
+/F1 9.5 Tf 1 0 0 1 48 467.5 Tm (- EMP242 Vedhika Khare \(Technical Lead, Software Development\) | Project Role: Technical Lead) Tj
+/F1 9.5 Tf 1 0 0 1 48 454.0 Tm (| Project Lead: Hredhaan Sandal \(EMP230\) | Reporting Manager: Hredhaan Sandal \(EMP230\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 440.5 Tm (Responsibility: System architecture, technical design reviews, and cross-squad integration) Tj
+/F1 9.5 Tf 1 0 0 1 48 427.0 Tm (standards.) Tj
+/F1 9.5 Tf 1 0 0 1 48 413.5 Tm (- EMP266 Joshua Walla \(Team Lead, Software Development\) | Project Role: Team Lead | Project) Tj
+/F1 9.5 Tf 1 0 0 1 48 400.0 Tm (Lead: Vedhika Khare \(EMP242\) | Reporting Manager: Vedhika Khare \(EMP242\) | Responsibility:) Tj
+/F1 9.5 Tf 1 0 0 1 48 386.5 Tm (Daily sprint execution, code quality, and engineering task coordination.) Tj
+/F1 9.5 Tf 1 0 0 1 48 373.0 Tm (- EMP302 Janaki Sharaf \(Senior Software Engineer, Software Development\) | Project Role:) Tj
+/F1 9.5 Tf 1 0 0 1 48 359.5 Tm (Senior Software Engineer | Project Lead: Joshua Walla \(EMP266\) | Reporting Manager: Joshua) Tj
+/F1 9.5 Tf 1 0 0 1 48 346.0 Tm (Walla \(EMP266\) | Responsibility: Core Software Development feature implementation, unit) Tj
+/F1 9.5 Tf 1 0 0 1 48 332.5 Tm (testing, and code reviews for NEXUS-ERP.) Tj
+/F1 9.5 Tf 1 0 0 1 48 319.0 Tm (- EMP338 Barkha Chaudhry \(Intern, Software Development\) | Project Role: Intern | Project) Tj
+/F1 9.5 Tf 1 0 0 1 48 305.5 Tm (Lead: Joshua Walla \(EMP266\) | Reporting Manager: Joshua Walla \(EMP266\) | Responsibility:) Tj
+/F1 9.5 Tf 1 0 0 1 48 292.0 Tm (Core Software Development feature implementation, unit testing, and code reviews for NEXUS-) Tj
+/F1 9.5 Tf 1 0 0 1 48 278.5 Tm (ERP.) Tj
+/F1 9.5 Tf 1 0 0 1 48 265.0 Tm (- EMP374 Rudra Sandal \(Software Engineer, Software Development\) | Project Role: Software) Tj
+/F1 9.5 Tf 1 0 0 1 48 251.5 Tm (Engineer | Project Lead: Joshua Walla \(EMP266\) | Reporting Manager: Joshua Walla \(EMP266\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 238.0 Tm (Responsibility: Core Software Development feature implementation, unit testing, and code) Tj
+/F1 9.5 Tf 1 0 0 1 48 224.5 Tm (reviews for NEXUS-ERP.) Tj
+/F1 9.5 Tf 1 0 0 1 48 211.0 Tm (- EMP410 Charan Jani \(Senior Software Engineer, Software Development\) | Project Role: Senior) Tj
+/F1 9.5 Tf 1 0 0 1 48 197.5 Tm (Software Engineer | Project Lead: Joshua Walla \(EMP266\) | Reporting Manager: Joshua Walla) Tj
+/F1 9.5 Tf 1 0 0 1 48 184.0 Tm (\(EMP266\) | Responsibility: Core Software Development feature implementation, unit testing,) Tj
+/F1 9.5 Tf 1 0 0 1 48 170.5 Tm (and code reviews for NEXUS-ERP.) Tj
+/F1 9.5 Tf 1 0 0 1 48 157.0 Tm (- EMP446 Tanmayi Aurora \(Associate Software Engineer, Software Development\) | Project Role:) Tj
+/F1 9.5 Tf 1 0 0 1 48 143.5 Tm (Associate Software Engineer | Project Lead: Joshua Walla \(EMP266\) | Reporting Manager:) Tj
+/F1 9.5 Tf 1 0 0 1 48 130.0 Tm (Joshua Walla \(EMP266\) | Responsibility: Core Software Development feature implementation,) Tj
+/F1 9.5 Tf 1 0 0 1 48 116.5 Tm (unit testing, and code reviews for NEXUS-ERP.) Tj
+ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 23 0 R >>
+endobj
+25 0 obj
+<< /Length 4742 >>
+stream
+BT
+/F1 9.5 Tf 1 0 0 1 48 750 Tm (- EMP482 Chakrika Bains \(Senior Software Engineer, Software Development\) | Project Role:) Tj
+/F1 9.5 Tf 1 0 0 1 48 736.5 Tm (Senior Software Engineer | Project Lead: Joshua Walla \(EMP266\) | Reporting Manager: Joshua) Tj
+/F1 9.5 Tf 1 0 0 1 48 723.0 Tm (Walla \(EMP266\) | Responsibility: Core Software Development feature implementation, unit) Tj
+/F1 9.5 Tf 1 0 0 1 48 709.5 Tm (testing, and code reviews for NEXUS-ERP.) Tj
+/F1 9.5 Tf 1 0 0 1 48 696.0 Tm (- EMP518 Wahab Yogi \(Software Engineer, Software Development\) | Project Role: Software) Tj
+/F1 9.5 Tf 1 0 0 1 48 682.5 Tm (Engineer | Project Lead: Joshua Walla \(EMP266\) | Reporting Manager: Joshua Walla \(EMP266\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 669.0 Tm (Responsibility: Core Software Development feature implementation, unit testing, and code) Tj
+/F1 9.5 Tf 1 0 0 1 48 655.5 Tm (reviews for NEXUS-ERP.) Tj
+/F1 9.5 Tf 1 0 0 1 48 642.0 Tm (- EMP554 Yahvi Kant \(Senior Software Engineer, Software Development\) | Project Role: Senior) Tj
+/F1 9.5 Tf 1 0 0 1 48 628.5 Tm (Software Engineer | Project Lead: Joshua Walla \(EMP266\) | Reporting Manager: Joshua Walla) Tj
+/F1 9.5 Tf 1 0 0 1 48 615.0 Tm (\(EMP266\) | Responsibility: Core Software Development feature implementation, unit testing,) Tj
+/F1 9.5 Tf 1 0 0 1 48 601.5 Tm (and code reviews for NEXUS-ERP.) Tj
+/F1 9.5 Tf 1 0 0 1 48 588.0 Tm (- EMP686 Kai Chad \(Senior Software Engineer, Cloud Computing\) | Project Role: Cloud) Tj
+/F1 9.5 Tf 1 0 0 1 48 574.5 Tm (Computing Specialist | Project Lead: Vedhika Khare \(EMP242\) | Reporting Manager: Qushi) Tj
+/F1 9.5 Tf 1 0 0 1 48 561.0 Tm (Choudhry \(EMP614\) | Responsibility: Domain integration and compliance alignment for NEXUS-) Tj
+/F1 9.5 Tf 1 0 0 1 48 547.5 Tm (ERP.) Tj
+/F1 9.5 Tf 1 0 0 1 48 534.0 Tm (- EMP687 Dayita Puri \(Senior Software Engineer, Cloud Computing\) | Project Role: Cloud) Tj
+/F1 9.5 Tf 1 0 0 1 48 520.5 Tm (Computing Specialist | Project Lead: Vedhika Khare \(EMP242\) | Reporting Manager: Bhanumati) Tj
+/F1 9.5 Tf 1 0 0 1 48 507.0 Tm (Sur \(EMP615\) | Responsibility: Domain integration and compliance alignment for NEXUS-ERP.) Tj
+/F1 9.5 Tf 1 0 0 1 48 493.5 Tm (- EMP1221 Yashawini Sahota \(Senior Software Engineer, Quality Assurance\) | Project Role: QA) Tj
+/F1 9.5 Tf 1 0 0 1 48 480.0 Tm (Automation Lead | Project Lead: Vedhika Khare \(EMP242\) | Reporting Manager: Logan Suresh) Tj
+/F1 9.5 Tf 1 0 0 1 48 466.5 Tm (\(EMP1109\) | Responsibility: Automated test suites, regression certification, and release) Tj
+/F1 9.5 Tf 1 0 0 1 48 453.0 Tm (quality gates for NEXUS-ERP.) Tj
+/F1 9.5 Tf 1 0 0 1 48 439.5 Tm (- EMP1222 Balhaar Parsa \(Senior Software Engineer, Quality Assurance\) | Project Role: QA) Tj
+/F1 9.5 Tf 1 0 0 1 48 426.0 Tm (Automation Lead | Project Lead: Vedhika Khare \(EMP242\) | Reporting Manager: Qarin Bhargava) Tj
+/F1 9.5 Tf 1 0 0 1 48 412.5 Tm (\(EMP1110\) | Responsibility: Automated test suites, regression certification, and release) Tj
+/F1 9.5 Tf 1 0 0 1 48 399.0 Tm (quality gates for NEXUS-ERP.) Tj
+/F1 9.5 Tf 1 0 0 1 48 385.5 Tm (- EMP1417 Jonathan Luthra \(HR Business Partner, Human Resources\) | Project Role: Human) Tj
+/F1 9.5 Tf 1 0 0 1 48 372.0 Tm (Resources Specialist | Project Lead: Vedhika Khare \(EMP242\) | Reporting Manager: Pushti) Tj
+/F1 9.5 Tf 1 0 0 1 48 358.5 Tm (Chand \(EMP1351\) | Responsibility: Domain integration and compliance alignment for NEXUS-ERP.) Tj
+/F1 9.5 Tf 1 0 0 1 48 345.0 Tm (- EMP1347 Zashil Butala \(HR Business Partner, Human Resources\) | Project Role: Human) Tj
+/F1 9.5 Tf 1 0 0 1 48 331.5 Tm (Resources Specialist | Project Lead: Vedhika Khare \(EMP242\) | Reporting Manager: Kevin) Tj
+/F1 9.5 Tf 1 0 0 1 48 318.0 Tm (Mittal \(EMP1344\) | Responsibility: Domain integration and compliance alignment for NEXUS-) Tj
+/F1 9.5 Tf 1 0 0 1 48 304.5 Tm (ERP.) Tj
+/F1 9.5 Tf 1 0 0 1 48 291.0 Tm (- EMP1456 Gautami Agarwal \(Senior Financial Analyst, Finance and Administration\) | Project) Tj
+/F1 9.5 Tf 1 0 0 1 48 277.5 Tm (Role: Finance and Administration Specialist | Project Lead: Vedhika Khare \(EMP242\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 264.0 Tm (Reporting Manager: Urmi Patla \(EMP1432\) | Responsibility: Domain integration and compliance) Tj
+/F1 9.5 Tf 1 0 0 1 48 250.5 Tm (alignment for NEXUS-ERP.) Tj
+/F1 9.5 Tf 1 0 0 1 48 237.0 Tm (- EMP1457 Krisha Mohanty \(Senior Financial Analyst, Finance and Administration\) | Project) Tj
+/F1 9.5 Tf 1 0 0 1 48 223.5 Tm (Role: Finance and Administration Specialist | Project Lead: Vedhika Khare \(EMP242\) |) Tj
+/F1 9.5 Tf 1 0 0 1 48 210.0 Tm (Reporting Manager: Aadhya Chauhan \(EMP1427\) | Responsibility: Domain integration and) Tj
+/F1 9.5 Tf 1 0 0 1 48 196.5 Tm (compliance alignment for NEXUS-ERP.) Tj
+ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 25 0 R >>
+endobj
+xref
+0 27
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000191 00000 n 
+0000000261 00000 n 
+0000000336 00000 n 
+0000005523 00000 n 
+0000005659 00000 n 
+0000011280 00000 n 
+0000011416 00000 n 
+0000016629 00000 n 
+0000016766 00000 n 
+0000022029 00000 n 
+0000022167 00000 n 
+0000027509 00000 n 
+0000027647 00000 n 
+0000032776 00000 n 
+0000032914 00000 n 
+0000038418 00000 n 
+0000038556 00000 n 
+0000043808 00000 n 
+0000043946 00000 n 
+0000049322 00000 n 
+0000049460 00000 n 
+0000054710 00000 n 
+0000054848 00000 n 
+0000059643 00000 n 
+trailer
+<< /Size 27 /Root 1 0 R >>
+startxref
+59781
+%%EOF

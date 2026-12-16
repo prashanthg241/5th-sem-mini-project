@@ -5,9 +5,9 @@ allowed_dept: all
 allowed_role: all
 ---
 
-# AcmeCorp Data Privacy Policy
+# Vistara Tech Solutions Pvt. Ltd. Data Privacy Policy
 
-AcmeCorp safeguards employee, candidate, and business data in accordance with applicable Indian data protection standards and strict internal access controls.
+Vistara Tech Solutions Pvt. Ltd. safeguards employee, candidate, and business data in accordance with applicable Indian data protection standards and strict internal access controls.
 
 ## Classification of Sensitive Personal Data
 - Personally Identifiable Information (PII) includes **12-digit Aadhaar numbers**, **10-character PAN**, bank account numbers, IFSC codes, personal phone numbers, and medical certificates.

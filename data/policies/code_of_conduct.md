@@ -5,9 +5,9 @@ allowed_dept: all
 allowed_role: all
 ---
 
-# AcmeCorp Code of Conduct
+# Vistara Tech Solutions Pvt. Ltd. Code of Conduct
 
-AcmeCorp is committed to maintaining an ethical, respectful, and transparent workplace across all offices and remote environments. Every employee, manager, and contractor must uphold these standards daily.
+Vistara Tech Solutions Pvt. Ltd. is committed to maintaining an ethical, respectful, and transparent workplace across all offices and remote environments. Every employee, manager, and contractor must uphold these standards daily.
 
 ## Workplace Respect and Inclusion
 - Discrimination, harassment, bullying, or retaliation of any kind is strictly prohibited, with **zero tolerance** across all levels of seniority.

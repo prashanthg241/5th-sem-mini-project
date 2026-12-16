@@ -5,7 +5,7 @@ allowed_dept: HR
 allowed_role: hr
 ---
 
-# AcmeCorp Payroll and Compensation Policy
+# Vistara Tech Solutions Pvt. Ltd. Payroll and Compensation Policy
 
 This confidential document governs salary structuring, statutory deductions, and disbursement controls managed strictly by the Human Resources payroll team.
 

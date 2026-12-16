@@ -1,0 +1,334 @@
+{
+  "company_name": "Vistara Tech Solutions Pvt. Ltd.",
+  "short_name": "Vistara Tech Solutions",
+  "industry": "Information Technology and IT Services",
+  "founded_year": 2016,
+  "headquarters": "Bengaluru, Karnataka, India",
+  "other_offices": [
+    "Hyderabad",
+    "Chennai",
+    "Pune",
+    "Mumbai",
+    "Delhi"
+  ],
+  "total_employees": 1500,
+  "total_departments": 9,
+  "total_projects": 6,
+  "business_areas": [
+    "Artificial Intelligence",
+    "Software Development",
+    "Cloud Computing",
+    "Cybersecurity",
+    "Data Engineering",
+    "Enterprise Solutions"
+  ],
+  "executive_leadership": {
+    "CEO": {
+      "emp_id": "EMP001",
+      "name": "Raghavendra Kulkarni",
+      "email": "raghavendra.kulkarni@vistaratech.in",
+      "office": "Bengaluru"
+    },
+    "CTO": {
+      "emp_id": "EMP002",
+      "name": "Dr. Anirudh Krishnan",
+      "email": "dr.anirudh.krishnan@vistaratech.in",
+      "office": "Bengaluru"
+    },
+    "COO": {
+      "emp_id": "EMP003",
+      "name": "Meenakshi Subramanian",
+      "email": "meenakshi.subramanian@vistaratech.in",
+      "office": "Bengaluru"
+    }
+  },
+  "hierarchy_levels": [
+    "CEO",
+    "CTO / COO",
+    "EVP",
+    "SVP",
+    "VP",
+    "Director",
+    "Department Head",
+    "Engineering Manager",
+    "Project Manager",
+    "Technical Lead",
+    "Team Lead",
+    "Senior Software Engineer",
+    "Software Engineer",
+    "Associate Software Engineer",
+    "Intern"
+  ],
+  "designation_ctc_bands_lpa": [
+    {
+      "designation": "CEO",
+      "level_order": 1,
+      "headcount": 1,
+      "min_ctc_lpa": 145.6,
+      "max_ctc_lpa": 145.6,
+      "avg_ctc_lpa": 145.6,
+      "typical_experience": "21 - 26 years"
+    },
+    {
+      "designation": "CTO",
+      "level_order": 2,
+      "headcount": 1,
+      "min_ctc_lpa": 107.5,
+      "max_ctc_lpa": 107.5,
+      "avg_ctc_lpa": 107.5,
+      "typical_experience": "18 - 23 years"
+    },
+    {
+      "designation": "COO",
+      "level_order": 2,
+      "headcount": 1,
+      "min_ctc_lpa": 101.29,
+      "max_ctc_lpa": 101.29,
+      "avg_ctc_lpa": 101.29,
+      "typical_experience": "18 - 22 years"
+    },
+    {
+      "designation": "EVP",
+      "level_order": 3,
+      "headcount": 3,
+      "min_ctc_lpa": 85.52,
+      "max_ctc_lpa": 95.35,
+      "avg_ctc_lpa": 91.75,
+      "typical_experience": "16 - 21 years"
+    },
+    {
+      "designation": "SVP",
+      "level_order": 4,
+      "headcount": 1,
+      "min_ctc_lpa": 76.05,
+      "max_ctc_lpa": 76.05,
+      "avg_ctc_lpa": 76.05,
+      "typical_experience": "15 - 19 years"
+    },
+    {
+      "designation": "VP",
+      "level_order": 5,
+      "headcount": 7,
+      "min_ctc_lpa": 62.52,
+      "max_ctc_lpa": 70.12,
+      "avg_ctc_lpa": 66.26,
+      "typical_experience": "13 - 18 years"
+    },
+    {
+      "designation": "Director",
+      "level_order": 6,
+      "headcount": 15,
+      "min_ctc_lpa": 44.49,
+      "max_ctc_lpa": 56.92,
+      "avg_ctc_lpa": 50.03,
+      "typical_experience": "11 - 16 years"
+    },
+    {
+      "designation": "Department Head",
+      "level_order": 7,
+      "headcount": 9,
+      "min_ctc_lpa": 40.22,
+      "max_ctc_lpa": 47.33,
+      "avg_ctc_lpa": 43.74,
+      "typical_experience": "10 - 14 years"
+    },
+    {
+      "designation": "Engineering Manager",
+      "level_order": 8,
+      "headcount": 23,
+      "min_ctc_lpa": 31.03,
+      "max_ctc_lpa": 38.94,
+      "avg_ctc_lpa": 35.2,
+      "typical_experience": "8 - 13 years"
+    },
+    {
+      "designation": "Security Engineering Manager",
+      "level_order": 8,
+      "headcount": 3,
+      "min_ctc_lpa": 35.59,
+      "max_ctc_lpa": 39.52,
+      "avg_ctc_lpa": 37.82,
+      "typical_experience": "8 - 13 years"
+    },
+    {
+      "designation": "HR Manager",
+      "level_order": 8,
+      "headcount": 3,
+      "min_ctc_lpa": 24.22,
+      "max_ctc_lpa": 31.36,
+      "avg_ctc_lpa": 28.74,
+      "typical_experience": "7 - 12 years"
+    },
+    {
+      "designation": "Finance Manager",
+      "level_order": 8,
+      "headcount": 3,
+      "min_ctc_lpa": 26.36,
+      "max_ctc_lpa": 31.58,
+      "avg_ctc_lpa": 28.77,
+      "typical_experience": "7 - 12 years"
+    },
+    {
+      "designation": "Project Manager",
+      "level_order": 9,
+      "headcount": 43,
+      "min_ctc_lpa": 24.06,
+      "max_ctc_lpa": 32.8,
+      "avg_ctc_lpa": 28.1,
+      "typical_experience": "7 - 11 years"
+    },
+    {
+      "designation": "Technical Lead",
+      "level_order": 10,
+      "headcount": 71,
+      "min_ctc_lpa": 21.01,
+      "max_ctc_lpa": 28.97,
+      "avg_ctc_lpa": 24.91,
+      "typical_experience": "6 - 10 years"
+    },
+    {
+      "designation": "Security Architect",
+      "level_order": 10,
+      "headcount": 8,
+      "min_ctc_lpa": 22.08,
+      "max_ctc_lpa": 29.95,
+      "avg_ctc_lpa": 25.98,
+      "typical_experience": "6 - 10 years"
+    },
+    {
+      "designation": "Team Lead",
+      "level_order": 11,
+      "headcount": 132,
+      "min_ctc_lpa": 17.77,
+      "max_ctc_lpa": 23.41,
+      "avg_ctc_lpa": 20.74,
+      "typical_experience": "5 - 8 years"
+    },
+    {
+      "designation": "Senior Software Engineer",
+      "level_order": 12,
+      "headcount": 279,
+      "min_ctc_lpa": 14.02,
+      "max_ctc_lpa": 19.96,
+      "avg_ctc_lpa": 16.89,
+      "typical_experience": "4 - 7 years"
+    },
+    {
+      "designation": "Senior Security Engineer",
+      "level_order": 12,
+      "headcount": 41,
+      "min_ctc_lpa": 14.57,
+      "max_ctc_lpa": 20.98,
+      "avg_ctc_lpa": 17.69,
+      "typical_experience": "4 - 7 years"
+    },
+    {
+      "designation": "Software Engineer",
+      "level_order": 13,
+      "headcount": 379,
+      "min_ctc_lpa": 8.5,
+      "max_ctc_lpa": 13.49,
+      "avg_ctc_lpa": 11.03,
+      "typical_experience": "2 - 4 years"
+    },
+    {
+      "designation": "Security Engineer",
+      "level_order": 13,
+      "headcount": 39,
+      "min_ctc_lpa": 9.22,
+      "max_ctc_lpa": 13.78,
+      "avg_ctc_lpa": 11.13,
+      "typical_experience": "2 - 4 years"
+    },
+    {
+      "designation": "Associate Software Engineer",
+      "level_order": 14,
+      "headcount": 176,
+      "min_ctc_lpa": 5.02,
+      "max_ctc_lpa": 7.8,
+      "avg_ctc_lpa": 6.42,
+      "typical_experience": "0.8 - 2 years"
+    },
+    {
+      "designation": "Security Analyst",
+      "level_order": 14,
+      "headcount": 28,
+      "min_ctc_lpa": 5.27,
+      "max_ctc_lpa": 8.11,
+      "avg_ctc_lpa": 6.73,
+      "typical_experience": "1 - 3 years"
+    },
+    {
+      "designation": "HR Business Partner",
+      "level_order": 11,
+      "headcount": 16,
+      "min_ctc_lpa": 14.72,
+      "max_ctc_lpa": 20.42,
+      "avg_ctc_lpa": 17.93,
+      "typical_experience": "4 - 8 years"
+    },
+    {
+      "designation": "Talent Acquisition Specialist",
+      "level_order": 12,
+      "headcount": 26,
+      "min_ctc_lpa": 8.11,
+      "max_ctc_lpa": 13.83,
+      "avg_ctc_lpa": 10.68,
+      "typical_experience": "2 - 6 years"
+    },
+    {
+      "designation": "HR Operations Specialist",
+      "level_order": 13,
+      "headcount": 25,
+      "min_ctc_lpa": 5.67,
+      "max_ctc_lpa": 10.37,
+      "avg_ctc_lpa": 8.39,
+      "typical_experience": "1 - 4 years"
+    },
+    {
+      "designation": "Senior Financial Analyst",
+      "level_order": 11,
+      "headcount": 24,
+      "min_ctc_lpa": 15.17,
+      "max_ctc_lpa": 21.99,
+      "avg_ctc_lpa": 19.52,
+      "typical_experience": "4 - 8 years"
+    },
+    {
+      "designation": "Payroll Specialist",
+      "level_order": 12,
+      "headcount": 16,
+      "min_ctc_lpa": 8.9,
+      "max_ctc_lpa": 13.89,
+      "avg_ctc_lpa": 11.09,
+      "typical_experience": "2 - 6 years"
+    },
+    {
+      "designation": "Accountant",
+      "level_order": 13,
+      "headcount": 21,
+      "min_ctc_lpa": 5.53,
+      "max_ctc_lpa": 9.72,
+      "avg_ctc_lpa": 7.55,
+      "typical_experience": "1 - 4 years"
+    },
+    {
+      "designation": "Facilities & Admin Specialist",
+      "level_order": 13,
+      "headcount": 10,
+      "min_ctc_lpa": 4.94,
+      "max_ctc_lpa": 7.37,
+      "avg_ctc_lpa": 6.39,
+      "typical_experience": "1 - 5 years"
+    },
+    {
+      "designation": "Intern",
+      "level_order": 15,
+      "headcount": 96,
+      "min_ctc_lpa": 2.41,
+      "max_ctc_lpa": 3.57,
+      "avg_ctc_lpa": 2.95,
+      "typical_experience": "0.1 - 0.6 years"
+    }
+  ]
+}

@@ -5,9 +5,9 @@ allowed_dept: all
 allowed_role: all
 ---
 
-# AcmeCorp Performance Appraisal Policy
+# Vistara Tech Solutions Pvt. Ltd. Performance Appraisal Policy
 
-AcmeCorp conducts formal performance appraisals annually to align individual contributions with departmental goals, recognize high impact, and guide career progression.
+Vistara Tech Solutions Pvt. Ltd. conducts formal performance appraisals annually to align individual contributions with departmental goals, recognize high impact, and guide career progression.
 
 ## Review Cycle and Timeline
 - The annual appraisal cycle covers **January 1 to December 31**.

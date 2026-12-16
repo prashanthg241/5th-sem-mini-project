@@ -5,9 +5,9 @@ allowed_dept: all
 allowed_role: all
 ---
 
-# AcmeCorp Leave Policy
+# Vistara Tech Solutions Pvt. Ltd. Leave Policy
 
-AcmeCorp provides full-time employees with structured paid time off each calendar year (January 1 to December 31) to support rest, health, and personal commitments.
+Vistara Tech Solutions Pvt. Ltd. provides full-time employees with structured paid time off each calendar year (January 1 to December 31) to support rest, health, and personal commitments.
 
 ## Annual Leave Entitlements
 - **Casual Leave (CL):** **12 days** per year for short personal needs. Up to 3 consecutive CL days may be taken at once; unused CL lapses on December 31.
