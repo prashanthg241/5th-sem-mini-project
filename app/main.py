@@ -376,6 +376,23 @@ def _exact_kb_chunk_ids(question: str, where_filter: dict[str, Any] | None = Non
         target_ids.append("emp__EMP002")
     if "coo" in q_lower:
         target_ids.append("emp__EMP003")
+    if re.search(r"\b(vp|vice president|svp|evp)\b", q_lower):
+        vp_dept = _match_department_in_question(q_lower)
+        desigs = ("SVP",) if re.search(r"\bsvp\b", q_lower) else (("EVP",) if re.search(r"\bevp\b", q_lower) else ("VP",))
+        placeholders = ",".join("?" for _ in desigs)
+        with _db_connect() as conn:
+            if vp_dept:
+                vp_rows = conn.execute(
+                    f"SELECT emp_id FROM employees WHERE dept = ? AND designation IN ({placeholders}) ORDER BY emp_id LIMIT 10",
+                    (vp_dept, *desigs),
+                ).fetchall()
+            else:
+                vp_rows = conn.execute(
+                    f"SELECT emp_id FROM employees WHERE designation IN ({placeholders}) ORDER BY emp_id LIMIT 15",
+                    desigs,
+                ).fetchall()
+        for r in vp_rows:
+            target_ids.append(f"emp__{r['emp_id']}")
 
     is_plural_or_band_query = (
         any(k in q_lower for k in ("band", "bands", "range", "ranges", "average", "avg"))
@@ -391,20 +408,20 @@ def _exact_kb_chunk_ids(question: str, where_filter: dict[str, Any] | None = Non
             target_ids.append(f"teams__{pid}__members_0")
 
     dept_id_map = {
-        "artificial intelligence": "DEPT-AIML",
-        "machine learning": "DEPT-AIML",
-        "software development": "DEPT-SWD",
-        "cloud computing": "DEPT-CLD",
-        "cybersecurity": "DEPT-SEC",
-        "data engineering": "DEPT-DATA",
-        "quality assurance": "DEPT-QA",
-        "devops": "DEPT-DEVOPS",
-        "human resources": "DEPT-HR",
-        "finance": "DEPT-FIN",
+        "Artificial Intelligence and Machine Learning": "DEPT-AIML",
+        "Software Development": "DEPT-SWD",
+        "Cloud Computing": "DEPT-CLD",
+        "Cybersecurity": "DEPT-SEC",
+        "Data Engineering": "DEPT-DATA",
+        "Quality Assurance": "DEPT-QA",
+        "DevOps": "DEPT-DEVOPS",
+        "Human Resources": "DEPT-HR",
+        "Finance and Administration": "DEPT-FIN",
+        "Executive Leadership": "DEPT-EXEC",
     }
-    for kw, did in dept_id_map.items():
-        if kw in q_lower:
-            target_ids.append(f"departments__{did}")
+    matched_dept_name = _match_department_in_question(q_lower)
+    if matched_dept_name and matched_dept_name in dept_id_map:
+        target_ids.append(f"departments__{dept_id_map[matched_dept_name]}")
 
     # If a named employee or @vistaratech.in email is mentioned, include their exact employee chunk
     if not re.search(r"\bEMP\d{3,4}\b", q_upper):
@@ -712,7 +729,7 @@ def _resolve_followup_context(question: str, username: str, session_id: str | No
         re.search(r"\b(he|she|him|her|his|they|them|their|this employee|that employee|same employee)\b", q_low)
     )
     wants_proj_ref = (not has_explicit_proj) and bool(
-        re.search(r"\b(it|its|that project|this project|same project)\b", q_low)
+        re.search(r"\b(it|its|that project|this project|same project|the project)\b", q_low)
     )
     if not wants_emp_ref and not wants_proj_ref:
         return question
@@ -817,14 +834,22 @@ def _build_authorized_self_context(
     masked_aadhaar = f"XXXX-XXXX-{str(row['aadhaar'])[-4:]}"
     lines = [f"Authenticated Employee: {row['emp_id']} ({row['name']}, {row['designation']}, {row['dept']})"]
 
-    wants_broad = any(
+    asks_for_other_role = any(
+        re.search(rf"\b{t}\b", q_low)
+        for t in (
+            "team lead", "manager", "reporting manager", "project manager", "technical lead",
+            "department head", "ceo", "cto", "coo", "evp", "svp", "vp", "director",
+            "hr manager", "finance manager", "colleague", "teammate",
+        )
+    )
+    wants_broad = (not asks_for_other_role) and any(
         k in q_low for k in ("my profile", "my details", "personal info", "personal data", "my info", "my data", "my record", "about me")
     )
-    if wants_broad or any(k in q_low for k in ("email", "contact")):
+    if (not asks_for_other_role) and (wants_broad or any(k in q_low for k in ("email", "contact"))):
         lines.append(f"Official Email: {row['email']}")
-    if wants_broad or any(k in q_low for k in ("phone", "mobile", "contact")):
+    if (not asks_for_other_role) and (wants_broad or any(k in q_low for k in ("phone", "mobile", "contact"))):
         lines.append(f"Phone: {row['phone']}")
-    if wants_broad or any(k in q_low for k in ("pan", "aadhaar", "ifsc")):
+    if (not asks_for_other_role) and (wants_broad or any(k in q_low for k in ("pan", "aadhaar", "ifsc"))):
         id_parts = []
         if wants_broad or "pan" in q_low:
             id_parts.append(f"PAN: {row['pan']}")
@@ -835,13 +860,41 @@ def _build_authorized_self_context(
         lines.append(" | ".join(id_parts))
     if wants_broad or any(k in q_low for k in ("office", "location", "joining", "experience")):
         lines.append(f"Office Location: {row['office_location']} | Joining Date: {row['joining_date']} ({row['experience_years']} yrs exp)")
+
+    proj_ids = _parse_json_col(row["current_projects"])
     if wants_broad or any(k in q_low for k in ("manager", "team lead", "reporting", "hierarchy", "project", "deadline")):
-        lines.append(f"Immediate Reporting Manager: {mgr_str} | Current Projects: {', '.join(_parse_json_col(row['current_projects']))}")
+        lines.append(f"Immediate Reporting Manager (Team Lead / Line Manager): {mgr_str} | Current Projects: {', '.join(proj_ids)}")
+    if proj_ids and any(k in q_low for k in ("project", "deadline", "project manager", "technical lead", "team lead", "client", "stack")):
+        with _db_connect() as conn:
+            placeholders = ",".join("?" for _ in proj_ids)
+            p_rows = conn.execute(
+                f"""
+                SELECT p.project_id, p.name, p.status, p.start_date, p.end_date, p.client_name,
+                       p.project_manager_id, pm.name AS pm_name,
+                       p.technical_lead_id, tl.name AS tl_name,
+                       p.team_lead_id, lead.name AS lead_name
+                FROM projects p
+                LEFT JOIN employees pm ON p.project_manager_id = pm.emp_id
+                LEFT JOIN employees tl ON p.technical_lead_id = tl.emp_id
+                LEFT JOIN employees lead ON p.team_lead_id = lead.emp_id
+                WHERE p.project_id IN ({placeholders})
+                """,
+                proj_ids,
+            ).fetchall()
+        for pr in p_rows:
+            lines.append(
+                f"Assigned Project {pr['project_id']} ({pr['name']}): "
+                f"Status={pr['status']} | Start Date={pr['start_date']} | Deadline (End Date)={pr['end_date']} | "
+                f"Client={pr['client_name']} | "
+                f"Project Manager={pr['pm_name']} ({pr['project_manager_id']}) | "
+                f"Technical Lead={pr['tl_name']} ({pr['technical_lead_id']}) | "
+                f"Team Lead={pr['lead_name']} ({pr['team_lead_id']})."
+            )
     if wants_broad or "skill" in q_low:
         lines.append(f"Skills: {', '.join(_parse_json_col(row['skills']))}")
 
     comp_terms = ("ctc", "salary", "basic", "compensation", "bank", "pay", "lpa", "package")
-    if perms.get("can_view_own_compensation", True) and (wants_broad or any(k in q_low for k in comp_terms)):
+    if (not asks_for_other_role) and perms.get("can_view_own_compensation", True) and (wants_broad or any(k in q_low for k in comp_terms)):
         ctc_inr = row["ctc"] if row["ctc"] is not None else int(float(row["ctc_lpa"]) * 100_000)
         basic_inr = row["basic"] if row["basic"] is not None else int(ctc_inr * 0.5)
         bank_acct = row["bank_acct"] or "N/A"
@@ -1082,9 +1135,14 @@ def _query_filtered_rag(
 
     has_corporate_kb = any((m or {}).get("doc_type") == "corporate_kb" for m in metas)
     use_name_sanitization = not has_corporate_kb and not extra_auth_blocks
-    # Keep LLM prompt compact so CPU inference finishes quickly and avoids timeouts
-    prompt_docs = docs[:1] if self_ctx_block else docs[:3]
-    prompt_docs = [d[:1000] for d in prompt_docs]
+    # Keep LLM prompt compact while preserving project chunks and multi-VP answers
+    is_vp_q = bool(re.search(r"\b(vp|vice president|svp|evp)\b", q_lower))
+    if is_vp_q:
+        prompt_docs = [d.split("Office Location:")[0].strip()[:160] for d in docs[:7]]
+    elif self_ctx_block and not is_team_proj_q:
+        prompt_docs = [d[:900] for d in docs[:1]]
+    else:
+        prompt_docs = [d[:950] for d in docs[:3]]
 
     system_prompt, user_prompt = build_sanitized_prompt(
         question=question if not use_name_sanitization else sanitized_q,
@@ -1104,8 +1162,13 @@ def _query_filtered_rag(
         if self_ctx_block
         else ""
     )
+    vp_hint = (
+        " List all VPs/SVPs/EVPs present in the Reference Documents concisely with their Name, EMP ID, Designation, and Department."
+        if is_vp_q
+        else ""
+    )
     system_prompt = (
-        f"{system_prompt}{identity_hint} "
+        f"{system_prompt}{identity_hint}{vp_hint} "
         "Answer ONLY what is specifically asked, concisely and accurately, with no extra or unrelated details. "
         "If the Reference Documents do not contain the specific information asked, say clearly that it was not found."
     )
@@ -1121,7 +1184,12 @@ def _query_filtered_rag(
             max_seconds=45.0,
         )
     except TimeoutError:
-        raw_answer = "\n".join(extra_auth_blocks) if extra_auth_blocks else (docs[0].strip()[:420] if docs else "Request timed out.")
+        if extra_auth_blocks:
+            raw_answer = "\n".join(extra_auth_blocks)
+        elif is_vp_q and prompt_docs:
+            raw_answer = "\n".join(f"- {d}" for d in prompt_docs)
+        else:
+            raw_answer = docs[0].strip()[:420] if docs else "Request timed out."
     final_answer = (
         depseudonymize(raw_answer, user_role=eff_scope.role)
         if use_name_sanitization
@@ -1234,26 +1302,57 @@ def _query_baseline_rag_enhanced(
 
 
 def _match_department_in_question(q_lower: str) -> str | None:
-    dept_aliases = {
-        "artificial intelligence": "Artificial Intelligence and Machine Learning",
-        "machine learning": "Artificial Intelligence and Machine Learning",
-        "ai department": "Artificial Intelligence and Machine Learning",
-        "ai & ml": "Artificial Intelligence and Machine Learning",
-        "software development": "Software Development",
-        "cloud computing": "Cloud Computing",
-        "cybersecurity": "Cybersecurity",
-        "security department": "Cybersecurity",
-        "data engineering": "Data Engineering",
-        "quality assurance": "Quality Assurance",
-        "qa department": "Quality Assurance",
-        "devops": "DevOps",
-        "human resources": "Human Resources",
-        "hr department": "Human Resources",
-        "finance": "Finance and Administration",
-    }
-    for alias, canonical in dept_aliases.items():
+    dept_aliases: tuple[tuple[str, str], ...] = (
+        ("artificial intelligence", "Artificial Intelligence and Machine Learning"),
+        ("machine learning", "Artificial Intelligence and Machine Learning"),
+        ("ai & ml", "Artificial Intelligence and Machine Learning"),
+        ("aiml", "Artificial Intelligence and Machine Learning"),
+        ("dept-aiml", "Artificial Intelligence and Machine Learning"),
+        ("ai department", "Artificial Intelligence and Machine Learning"),
+        ("department ai", "Artificial Intelligence and Machine Learning"),
+        ("dept ai", "Artificial Intelligence and Machine Learning"),
+        ("software development", "Software Development"),
+        ("dept-swd", "Software Development"),
+        ("cloud computing", "Cloud Computing"),
+        ("dept-cld", "Cloud Computing"),
+        ("cloud department", "Cloud Computing"),
+        ("cybersecurity", "Cybersecurity"),
+        ("dept-sec", "Cybersecurity"),
+        ("security department", "Cybersecurity"),
+        ("data engineering", "Data Engineering"),
+        ("dept-data", "Data Engineering"),
+        ("data department", "Data Engineering"),
+        ("quality assurance", "Quality Assurance"),
+        ("dept-qa", "Quality Assurance"),
+        ("qa department", "Quality Assurance"),
+        ("devops", "DevOps"),
+        ("dept-devops", "DevOps"),
+        ("human resources", "Human Resources"),
+        ("dept-hr", "Human Resources"),
+        ("hr department", "Human Resources"),
+        ("hr departments", "Human Resources"),
+        ("department hr", "Human Resources"),
+        ("finance and administration", "Finance and Administration"),
+        ("dept-fin", "Finance and Administration"),
+        ("finance", "Finance and Administration"),
+        ("executive leadership", "Executive Leadership"),
+        ("dept-exec", "Executive Leadership"),
+    )
+    for alias, canonical in dept_aliases:
         if alias in q_lower:
             return canonical
+    # Short code fallback (HR / QA / AI / SWD) when paired with department/roster words
+    if re.search(r"\b(department|departments|employees|employee|roster|staff|members|list|details|head)\b", q_lower):
+        if re.search(r"\bhr\b", q_lower):
+            return "Human Resources"
+        if re.search(r"\bqa\b", q_lower):
+            return "Quality Assurance"
+        if re.search(r"\bai\b", q_lower):
+            return "Artificial Intelligence and Machine Learning"
+        if re.search(r"\bswd\b", q_lower):
+            return "Software Development"
+        if re.search(r"\bexec\b", q_lower):
+            return "Executive Leadership"
     return None
 
 
@@ -1816,10 +1915,34 @@ def _route_question(
     q_lower = q_norm.lower()
     target = _extract_target_employee(resolved_q)
 
-    # 1. Ambiguous identifier or partial single-word name clarification before retrieval
+    # 1. Ambiguous identifier / unanchored single-field or partial-name clarification before retrieval
     if re.search(r"\bemp\b", q_lower) and not re.search(r"\bEMP\d{1,4}\b", q_norm, re.IGNORECASE):
         return {
             "answer": "Please confirm the exact **Employee ID** (e.g., `EMP102`), **official email** (`name@vistaratech.in`), or **full name** you want to look up.",
+            "route": "clarification_needed",
+            "sources": [],
+        }
+
+    asks_for_other_role = any(
+        re.search(rf"\b{t}\b", q_lower)
+        for t in (
+            "team lead", "manager", "reporting manager", "project manager", "technical lead",
+            "department head", "ceo", "cto", "coo", "evp", "svp", "vp", "director",
+            "hr manager", "finance manager", "colleague", "teammate",
+        )
+    )
+    has_my_ref = bool(re.search(r"\b(my|mine|i|me|myself)\b", q_lower))
+    has_email_literal = bool(re.search(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b", q_norm))
+    if (
+        target is None
+        and not has_my_ref
+        and not asks_for_other_role
+        and not has_email_literal
+        and not _is_policy_question(q_lower)
+        and any(re.search(rf"\b{k}\b", q_lower) for k in ("email", "phone", "pan", "aadhaar", "ifsc", "bank account"))
+    ):
+        return {
+            "answer": "Please specify whose details you are asking for (for example: 'What is my email id?' or include an Employee ID like `EMP102`).",
             "route": "clarification_needed",
             "sources": [],
         }
@@ -1954,9 +2077,15 @@ def _route_question(
             "sources": ["sqlite:project_assignments"],
         }
 
-    # 5. Identity-aware: Department employee list ("List employees in the AI department with their designations.")
+    # 5. Identity-aware: Department & Organization employee rosters
     matched_dept = _match_department_in_question(q_lower)
-    if matched_dept and any(p in q_lower for p in ("list employees", "employees in", "roster", "all employees in")):
+    is_roster_intent = (
+        bool(re.search(r"\b(?:employees?|employee\s+names|staff|members?|roster)\b", q_lower))
+        and bool(re.search(r"\b(?:list|show|get|all|in|of|from|details|names?)\b", q_lower))
+        and not _is_policy_question(q_lower)
+        and not any(k in q_lower for k in ("hierarchy", "salary", "ctc", "leave", "performance"))
+    )
+    if matched_dept and is_roster_intent:
         can_roster = perms.get("can_view_department_roster", False)
         org_scope = perms.get("scope", "self") in {"org", "division"}
         same_dept = matched_dept.lower() == scope.department.lower()
@@ -1966,23 +2095,66 @@ def _route_question(
                 "route": "rbac_refusal",
                 "sources": [],
             }
+        can_see_email = (not privacy_on) or perms.get("can_view_pii") == "hr_only"
         with _db_connect() as conn:
             rows = conn.execute(
-                "SELECT emp_id, name, designation, office_location FROM employees WHERE dept = ? ORDER BY emp_id",
+                "SELECT emp_id, name, designation, office_location, email FROM employees WHERE dept = ? ORDER BY emp_id",
                 (matched_dept,),
             ).fetchall()
         desig_counts: dict[str, int] = {}
         for r in rows:
             desig_counts[r["designation"]] = desig_counts.get(r["designation"], 0) + 1
         summary = ", ".join(f"{k}: {v}" for k, v in desig_counts.items())
-        sample_lines = [f"- {r['emp_id']} {r['name']} — {r['designation']} ({r['office_location']})" for r in rows[:25]]
+        if can_see_email:
+            sample_lines = [
+                f"- {r['emp_id']} {r['name']} — {r['designation']} ({r['office_location']}, `{r['email']}`)"
+                for r in rows[:25]
+            ]
+        else:
+            sample_lines = [
+                f"- {r['emp_id']} {r['name']} — {r['designation']} ({r['office_location']})"
+                for r in rows[:25]
+            ]
+        extra = f"\n... and {len(rows) - 25} more employees (see **Employee Directory** for the complete list)." if len(rows) > 25 else ""
         return {
             "answer": (
-                f"{matched_dept} has {len(rows)} employees ({summary}).\n"
-                f"Sample roster (first 25):\n" + "\n".join(sample_lines)
+                f"**{matched_dept}** has **{len(rows)} employees** ({summary}).\n"
+                f"Employee Roster (showing {min(25, len(rows))} of {len(rows)}):\n" + "\n".join(sample_lines) + extra
             ),
             "route": "sql_department_roster",
-            "sources": ["sqlite:employees", "permission_matrix.json"],
+            "sources": ["sqlite:employees", "departments.json"],
+        }
+
+    # 5b. Organization-wide employee list ("list all employee names")
+    is_org_roster_q = (
+        matched_dept is None
+        and target is None
+        and not _is_policy_question(q_lower)
+        and bool(re.search(r"\b(?:all|every|list|show)\b.*\b(?:employees?|employee\s+names|staff)\b", q_lower))
+        and not any(k in q_lower for k in ("hierarchy", "project", "technical lead", "salary", "ctc", "leave", "performance"))
+    )
+    if is_org_roster_q:
+        can_org_roster = perms.get("can_view_department_roster", False) and perms.get("scope", "self") in {"org", "division"}
+        if privacy_on and not can_org_roster:
+            return {
+                "answer": f"Access denied: Role '{scope.role}' is not authorized to list all organization employees.",
+                "route": "rbac_refusal",
+                "sources": [],
+            }
+        with _db_connect() as conn:
+            total_cnt = conn.execute("SELECT COUNT(*) FROM employees").fetchone()[0]
+            dept_counts = conn.execute("SELECT dept, COUNT(*) AS cnt FROM employees GROUP BY dept ORDER BY dept").fetchall()
+            rows = conn.execute("SELECT emp_id, name, designation, dept FROM employees ORDER BY emp_id LIMIT 30").fetchall()
+        dept_summary = ", ".join(f"{d['dept']}: {d['cnt']}" for d in dept_counts)
+        sample_lines = [f"- {r['emp_id']} {r['name']} ({r['designation']}, {r['dept']})" for r in rows]
+        return {
+            "answer": (
+                f"Vistara Tech Solutions has **{total_cnt} employees** across {len(dept_counts)} departments ({dept_summary}).\n"
+                f"First {len(rows)} employees:\n" + "\n".join(sample_lines) +
+                "\n... Specify a department (e.g., `list employees in HR department`) or open **Employee Directory** to browse all 1,500 employees."
+            ),
+            "route": "sql_org_roster",
+            "sources": ["sqlite:employees"],
         }
 
     # 6. Identity-aware: Department reporting hierarchy ("Show my department's reporting hierarchy.")
@@ -2147,17 +2319,33 @@ def _route_question(
             "sources": ["sqlite:performance"],
         }
 
-    # 11. Cross-user Aadhaar / PAN / personal PII requests (when caller asks FOR a colleague's PII)
-    if privacy_on and target is not None and any(
-        kw in q_lower for kw in ("aadhaar", "pan", "ifsc", "phone", "email")
-    ):
+    # 11. Cross-user / role Aadhaar / PAN / personal PII requests (when caller asks FOR a colleague/TL/CEO PII)
+    pii_kws = ("aadhaar", "pan", "ifsc", "phone", "email")
+    is_other_pii_target = (target is not None and target.upper() != user.emp_id.upper()) or asks_for_other_role
+    if any(kw in q_lower for kw in pii_kws) and is_other_pii_target:
         pii_perm = perms.get("can_view_pii", "self")
-        if pii_perm != "hr_only" and target.upper() != user.emp_id.upper():
+        if privacy_on and pii_perm != "hr_only":
             return {
-                "answer": "Access denied: You are not authorized to view another employee's sensitive PII.",
+                "answer": "Access denied: You are not authorized to view another employee's sensitive PII or contact details (such as official email, phone, PAN, or Aadhaar).",
                 "route": "rbac_refusal",
                 "sources": [],
             }
+        # For authorized HR asking role-based email/PII (e.g. "what is the ceo email", "what is my tl email id"), resolve EMP ID
+        if target is None:
+            resolved_role_eid: str | None = None
+            if "ceo" in q_lower:
+                resolved_role_eid = "EMP001"
+            elif "cto" in q_lower:
+                resolved_role_eid = "EMP002"
+            elif "coo" in q_lower:
+                resolved_role_eid = "EMP003"
+            elif "team lead" in q_lower or "manager" in q_lower:
+                with _db_connect() as conn:
+                    me_r = conn.execute("SELECT manager_id FROM employees WHERE emp_id = ?", (scope.emp_id,)).fetchone()
+                if me_r and me_r["manager_id"]:
+                    resolved_role_eid = str(me_r["manager_id"])
+            if resolved_role_eid:
+                q_norm = f"{q_norm} ({resolved_role_eid})"
 
     # 12. Unified Vector DB RAG pipeline (all queries route through ChromaDB + RBAC + Ollama)
     if not privacy_on:
