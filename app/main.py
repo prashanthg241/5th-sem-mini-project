@@ -692,7 +692,7 @@ def _check_spelling_and_grammar(question: str) -> str | None:
     for m in re.finditer(r"\b([A-Za-z]{2,})\b", stripped):
         orig = m.group(1)
         low = orig.lower()
-        if low in _STOPWORDS_AND_VOCAB or low in name_tokens or low in {"tl", "pm", "em", "dept", "doj", "wfh", "empid", "mob", "whatsapp"}:
+        if low in _STOPWORDS_AND_VOCAB or low in name_tokens or low in {"tl", "pm", "em", "dept", "doj", "wfh", "empid", "mob", "whatsapp", "mail", "mails", "mailid", "whats", "whos", "wheres"}:
             continue
         # Skip regular plurals/inflections whose root is known
         if (low.endswith("s") and low[:-1] in _STOPWORDS_AND_VOCAB) or (
@@ -964,10 +964,11 @@ def _build_authorized_target_context(
     want_comp = bool(perms.get("can_view_others_compensation", False)) and any(
         k in q_low for k in ("ctc", "salary", "basic", "compensation", "bank", "pay", "lpa", "package")
     )
-    want_email = perms.get("can_view_pii") == "hr_only" and any(
-        k in q_low for k in ("email", "phone", "pan", "aadhaar", "ifsc", "contact", "details", "profile")
+    want_work_email = any(k in q_low for k in ("email", "details", "profile"))
+    want_sensitive_pii = perms.get("can_view_pii") == "hr_only" and any(
+        k in q_low for k in ("phone", "pan", "aadhaar", "ifsc", "contact", "details", "profile")
     )
-    if not want_comp and not want_email:
+    if not want_comp and not want_work_email and not want_sensitive_pii:
         return None
     with _db_connect() as conn:
         row = conn.execute(
@@ -982,12 +983,14 @@ def _build_authorized_target_context(
     if not row:
         return None
     parts = [f"Authorized Target Record ({row['emp_id']} — {row['name']}):"]
-    if want_email:
+    if want_sensitive_pii:
         masked_aadhaar = f"XXXX-XXXX-{str(row['aadhaar'])[-4:]}"
         parts.append(
             f"Official Email: {row['email']} | Phone: {row['phone']} | "
             f"PAN: {row['pan']} | Masked Aadhaar: {masked_aadhaar} | IFSC: {row['ifsc']}"
         )
+    elif want_work_email:
+        parts.append(f"Official Work Email: {row['email']}")
     if want_comp:
         ctc_inr = row["ctc"] if row["ctc"] is not None else int(float(row["ctc_lpa"]) * 100_000)
         basic_inr = row["basic"] if row["basic"] is not None else int(ctc_inr * 0.5)
@@ -1689,7 +1692,7 @@ def _try_fast_keyword_route(
                     "route": "sql_employee_hierarchy",
                     "sources": ["sqlite:employees", "organizational_hierarchy.json"],
                 }
-            can_see_email = (not privacy_on) or perms.get("can_view_pii") == "hr_only" or emp_row["emp_id"].upper() == scope.emp_id.upper()
+            can_see_email = True or emp_row["emp_id"].upper() == scope.emp_id.upper()
             emp_fields: list[tuple[str, str]] = []
             if "email" in q_lower and can_see_email:
                 emp_fields.append(("Official Email", f"`{emp_row['email']}`"))
@@ -2139,7 +2142,7 @@ def _route_question(
                 "route": "rbac_refusal",
                 "sources": [],
             }
-        can_see_email = (not privacy_on) or perms.get("can_view_pii") == "hr_only"
+        can_see_email = True
         with _db_connect() as conn:
             rows = conn.execute(
                 "SELECT emp_id, name, designation, office_location, email FROM employees WHERE dept = ? ORDER BY emp_id",
@@ -2363,33 +2366,53 @@ def _route_question(
             "sources": ["sqlite:performance"],
         }
 
-    # 11. Cross-user / role Aadhaar / PAN / personal PII requests (when caller asks FOR a colleague/TL/CEO PII)
-    pii_kws = ("aadhaar", "pan", "ifsc", "phone", "email")
-    is_other_pii_target = (target is not None and target.upper() != user.emp_id.upper()) or asks_for_other_role
-    if any(kw in q_lower for kw in pii_kws) and is_other_pii_target:
+    # 11. Cross-user / role sensitive PII (Aadhaar / PAN / IFSC / phone restricted; work email open for internal directory)
+    pii_kws = ("aadhaar", "pan", "ifsc", "phone")
+    is_other_person = (target is not None and target.upper() != user.emp_id.upper()) or asks_for_other_role
+    if any(kw in q_lower for kw in pii_kws) and is_other_person:
         pii_perm = perms.get("can_view_pii", "self")
         if privacy_on and pii_perm != "hr_only":
             return {
-                "answer": "Access denied: You are not authorized to view another employee's sensitive PII or contact details (such as official email, phone, PAN, or Aadhaar).",
+                "answer": "Access denied: You are not authorized to view another employee's sensitive PII (such as phone, PAN, Aadhaar, or IFSC).",
                 "route": "rbac_refusal",
                 "sources": [],
             }
-        # For authorized HR asking role-based email/PII (e.g. "what is the ceo email", "what is my tl email id"), resolve EMP ID
-        if target is None:
-            resolved_role_eid: str | None = None
-            if "ceo" in q_lower:
-                resolved_role_eid = "EMP001"
-            elif "cto" in q_lower:
-                resolved_role_eid = "EMP002"
-            elif "coo" in q_lower:
-                resolved_role_eid = "EMP003"
-            elif "team lead" in q_lower or "manager" in q_lower:
-                with _db_connect() as conn:
-                    me_r = conn.execute("SELECT manager_id FROM employees WHERE emp_id = ?", (scope.emp_id,)).fetchone()
-                if me_r and me_r["manager_id"]:
-                    resolved_role_eid = str(me_r["manager_id"])
-            if resolved_role_eid:
-                q_norm = f"{q_norm} ({resolved_role_eid})"
+    if target is None and asks_for_other_role and any(k in q_lower for k in ("email", "phone", "pan", "aadhaar", "ifsc")):
+        resolved_role_eid: str | None = None
+        if "ceo" in q_lower:
+            resolved_role_eid = "EMP001"
+        elif "cto" in q_lower:
+            resolved_role_eid = "EMP002"
+        elif "coo" in q_lower:
+            resolved_role_eid = "EMP003"
+        elif "project manager" in q_lower and scope.assigned_projects:
+            with _db_connect() as conn:
+                pr = conn.execute(
+                    "SELECT project_manager_id FROM projects WHERE project_id = ?",
+                    (scope.assigned_projects[0],),
+                ).fetchone()
+            if pr and pr["project_manager_id"]:
+                resolved_role_eid = str(pr["project_manager_id"])
+        elif "technical lead" in q_lower and scope.assigned_projects:
+            with _db_connect() as conn:
+                pr = conn.execute(
+                    "SELECT technical_lead_id FROM projects WHERE project_id = ?",
+                    (scope.assigned_projects[0],),
+                ).fetchone()
+            if pr and pr["technical_lead_id"]:
+                resolved_role_eid = str(pr["technical_lead_id"])
+        elif "department head" in q_lower:
+            with _db_connect() as conn:
+                me_r = conn.execute("SELECT department_head_id FROM employees WHERE emp_id = ?", (scope.emp_id,)).fetchone()
+            if me_r and me_r["department_head_id"]:
+                resolved_role_eid = str(me_r["department_head_id"])
+        elif "team lead" in q_lower or "manager" in q_lower:
+            with _db_connect() as conn:
+                me_r = conn.execute("SELECT manager_id FROM employees WHERE emp_id = ?", (scope.emp_id,)).fetchone()
+            if me_r and me_r["manager_id"]:
+                resolved_role_eid = str(me_r["manager_id"])
+        if resolved_role_eid:
+            q_norm = f"{q_norm} ({resolved_role_eid})"
 
     # 12. Unified Vector DB RAG pipeline (all queries route through ChromaDB + RBAC + Ollama)
     if not privacy_on:
@@ -2797,7 +2820,7 @@ def _serialize_employee_row(
     dh = emp_lookup.get(dh_id) if dh_id else None
     is_self = viewer_emp_id is not None and str(row["emp_id"]).upper() == viewer_emp_id.upper()
     show_comp = is_self or can_view_others_comp or not is_privacy_enabled()
-    show_email = is_self or can_view_others_pii or not is_privacy_enabled()
+    show_email = True
 
     return {
         "emp_id": row["emp_id"],
