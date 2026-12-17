@@ -295,7 +295,7 @@ def stream_ollama_chat(
         raise GenerationCancelledError("Request was cancelled before LLM generation.")
 
     client = ollama.Client(timeout=max_seconds)
-    options = {"temperature": 0.1, "num_ctx": 1024, "num_predict": 120}
+    options = {"temperature": 0.0, "seed": 42, "num_ctx": 2048, "num_predict": 140}
 
     try:
         if cancel_event is None and on_token is None:

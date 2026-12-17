@@ -1176,8 +1176,15 @@ def _query_filtered_rag(
     is_vp_q = bool(re.search(r"\b(vp|vice president|svp|evp)\b", q_lower))
     if is_vp_q:
         prompt_docs = [d.split("Office Location:")[0].strip()[:160] for d in docs[:7]]
-    elif self_ctx_block and not is_team_proj_q:
-        prompt_docs = [d[:900] for d in docs[:1]]
+    elif self_ctx_block and is_team_proj_q:
+        # Keep only self/project vector chunks (drop unrelated PDF chunks that distract the 3B model)
+        self_proj_docs = [
+            d[:600] for cid, d in zip(chunk_ids, docs)
+            if cid.startswith("emp__") or cid.startswith("projects__")
+        ]
+        prompt_docs = self_proj_docs[:2] if self_proj_docs else [d[:600] for d in docs[:2]]
+    elif self_ctx_block:
+        prompt_docs = [d[:600] for d in docs[:1]]
     else:
         prompt_docs = [d[:950] for d in docs[:3]]
 
