@@ -29,14 +29,24 @@ if errorlevel 1 (
     echo.
 )
 
-echo [1/2] Starting FastAPI Backend on http://127.0.0.1:8000 ...
-start "PrivRAG-HR Backend" /D "%~dp0" cmd /k "venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000"
+netstat -ano | findstr ":8000 " | findstr "LISTENING" >nul 2>&1
+if errorlevel 1 (
+    echo [1/2] Starting FastAPI Backend on http://127.0.0.1:8000 ...
+    start "PrivRAG-HR Backend" /D "%~dp0" cmd /k "venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000"
+    timeout /t 3 /nobreak >nul
+) else (
+    echo [1/2] FastAPI Backend already running on http://127.0.0.1:8000 ^(skipping duplicate start^).
+)
 
-timeout /t 3 /nobreak >nul
-
-echo [2/2] Starting Streamlit UI on http://localhost:8501 ...
-echo       Close the Backend window when finished to stop the API server.
-echo.
-"venv\Scripts\streamlit.exe" run app/ui.py
+netstat -ano | findstr ":8501 " | findstr "LISTENING" >nul 2>&1
+if errorlevel 1 (
+    echo [2/2] Starting Streamlit UI on http://localhost:8501 ...
+    echo       Close the Backend window when finished to stop the API server.
+    echo.
+    "venv\Scripts\streamlit.exe" run app/ui.py --server.port 8501
+) else (
+    echo [2/2] Streamlit UI already running on http://localhost:8501.
+    start "" "http://localhost:8501"
+)
 
 endlocal

@@ -580,6 +580,36 @@ _STOPWORDS_AND_VOCAB: set[str] = {
     "that", "the", "their", "them", "then", "there", "these", "they", "this", "those",
     "to", "today", "under", "up", "us", "was", "we", "were", "what", "when", "where",
     "which", "who", "whom", "whose", "why", "will", "with", "would", "yes", "you", "your",
+    # Common English verbs, prepositions & modifiers (prevent false-positive typo prompts)
+    "about", "above", "across", "after", "allocated", "allocate", "allowed", "also",
+    "always", "among", "another", "any", "anyone", "anything", "anywhere", "around",
+    "ask", "asked", "asking", "assigned", "assign", "available", "based", "because",
+    "been", "before", "being", "belong", "belongs", "below", "between", "both",
+    "bring", "built", "call", "called", "check", "checked", "come", "comes", "coming",
+    "currently", "describe", "different", "doing", "done", "during", "each", "either",
+    "enough", "equal", "even", "ever", "every", "everyone", "everything", "exact",
+    "exactly", "explain", "few", "find", "found", "further", "gave", "get", "getting",
+    "give", "given", "gives", "giving", "goes", "going", "gone", "got", "greater",
+    "handled", "handles", "handling", "having", "help", "here", "higher", "how",
+    "however", "include", "includes", "including", "instead", "into", "joined",
+    "just", "keep", "kind", "kindly", "knew", "known", "knows", "less", "like", "listed",
+    "listing", "lists", "live", "living", "located", "long", "look", "looking", "lower",
+    "made", "make", "makes", "making", "many", "may", "might", "month", "monthly",
+    "most", "mostly", "much", "must", "named", "near", "need", "needed", "needs",
+    "never", "new", "next", "none", "nothing", "now", "older", "only", "other",
+    "others", "otherwise", "our", "ours", "over", "owned", "paid", "part", "past",
+    "per", "presently", "provide", "provided", "provides", "putting", "quite",
+    "rather", "really", "recently", "regarding", "related", "reported", "reports",
+    "required", "running", "runs", "same", "say", "says", "see", "seeing", "seen",
+    "send", "sent", "several", "shall", "she", "should", "shown", "shows", "since",
+    "sitting", "some", "someone", "something", "sometimes", "soon", "stay", "staying",
+    "still", "such", "summarize", "taken", "taking", "tell", "telling", "tells",
+    "than", "therefore", "these", "thing", "things", "think", "though", "through",
+    "throughout", "today", "together", "told", "tomorrow", "too", "took", "toward",
+    "towards", "under", "understand", "until", "upon", "used", "using", "usually",
+    "very", "want", "wanted", "wants", "week", "weekly", "well", "went", "wherever",
+    "whether", "while", "within", "without", "worked", "working", "works", "yet",
+    "yesterday", "younger", "yourself",
     # Vistara Enterprise / HR domain vocabulary
     "aadhaar", "account", "active", "administration", "ai", "all", "allowance", "am",
     "analytics", "annual", "appraisal", "assigned", "assignment", "assignments",
@@ -664,12 +694,18 @@ def _check_spelling_and_grammar(question: str) -> str | None:
         low = orig.lower()
         if low in _STOPWORDS_AND_VOCAB or low in name_tokens or low in {"tl", "pm", "em", "dept", "doj", "wfh", "empid", "mob", "whatsapp"}:
             continue
-        # Skip plurals whose singular is known
-        if low.endswith("s") and low[:-1] in _STOPWORDS_AND_VOCAB:
+        # Skip regular plurals/inflections whose root is known
+        if (low.endswith("s") and low[:-1] in _STOPWORDS_AND_VOCAB) or (
+            low.endswith("es") and low[:-2] in _STOPWORDS_AND_VOCAB
+        ) or (
+            low.endswith("ed") and (low[:-2] in _STOPWORDS_AND_VOCAB or low[:-1] in _STOPWORDS_AND_VOCAB)
+        ) or (
+            low.endswith("ing") and (low[:-3] in _STOPWORDS_AND_VOCAB or f"{low[:-3]}e" in _STOPWORDS_AND_VOCAB)
+        ):
             continue
         corr: str | None = _COMMON_TYPOS.get(low)
         if corr is None and len(low) >= 4:
-            matches = difflib.get_close_matches(low, _STOPWORDS_AND_VOCAB, n=1, cutoff=0.78)
+            matches = difflib.get_close_matches(low, _STOPWORDS_AND_VOCAB, n=1, cutoff=0.83)
             if matches:
                 corr = matches[0]
         if corr and corr != low:
@@ -862,9 +898,10 @@ def _build_authorized_self_context(
         lines.append(f"Office Location: {row['office_location']} | Joining Date: {row['joining_date']} ({row['experience_years']} yrs exp)")
 
     proj_ids = _parse_json_col(row["current_projects"])
-    if wants_broad or any(k in q_low for k in ("manager", "team lead", "reporting", "hierarchy", "project", "deadline")):
-        lines.append(f"Immediate Reporting Manager (Team Lead / Line Manager): {mgr_str} | Current Projects: {', '.join(proj_ids)}")
-    if proj_ids and any(k in q_low for k in ("project", "deadline", "project manager", "technical lead", "team lead", "client", "stack")):
+    if wants_broad or any(k in q_low for k in ("manager", "team lead", "reporting", "hierarchy", "project", "deadline", "assigned", "allocated", "working on")):
+        lines.append(f"Immediate Reporting Manager (Team Lead / Line Manager): {mgr_str}")
+        lines.append(f"Assigned Projects: {', '.join(proj_ids) if proj_ids else 'None'}")
+    if proj_ids and any(k in q_low for k in ("project", "deadline", "project manager", "technical lead", "team lead", "client", "stack", "assigned", "allocated", "working on")):
         with _db_connect() as conn:
             placeholders = ",".join("?" for _ in proj_ids)
             p_rows = conn.execute(

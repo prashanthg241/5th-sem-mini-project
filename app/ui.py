@@ -27,6 +27,7 @@ import streamlit.components.v1 as components
 
 API_BASE_URL = os.getenv("PRIVRAG_API_URL", "http://127.0.0.1:8000").rstrip("/")
 REQUEST_TIMEOUT_SECONDS = 120
+_HTTP = requests.Session()
 
 NAV_PAGES: list[str] = [
     "Dashboard",
@@ -476,7 +477,7 @@ def _clear_session() -> None:
 
 def _api_get(path: str, params: dict[str, Any] | None = None, timeout: int = 15) -> tuple[bool, Any]:
     try:
-        resp = requests.get(f"{API_BASE_URL}{path}", headers=_auth_headers(), params=params, timeout=timeout)
+        resp = _HTTP.get(f"{API_BASE_URL}{path}", headers=_auth_headers(), params=params, timeout=timeout)
     except requests.RequestException:
         return False, "Unable to reach the backend service."
     if resp.status_code == 401:
@@ -494,7 +495,7 @@ def _api_get(path: str, params: dict[str, Any] | None = None, timeout: int = 15)
 
 def _api_post(path: str, payload: dict[str, Any] | None = None, timeout: int = 15) -> tuple[bool, Any]:
     try:
-        resp = requests.post(f"{API_BASE_URL}{path}", headers=_auth_headers(), json=payload or {}, timeout=timeout)
+        resp = _HTTP.post(f"{API_BASE_URL}{path}", headers=_auth_headers(), json=payload or {}, timeout=timeout)
     except requests.RequestException:
         return False, "Unable to reach the backend service."
     if resp.status_code == 401:
@@ -512,7 +513,7 @@ def _api_post(path: str, payload: dict[str, Any] | None = None, timeout: int = 1
 
 def _api_delete(path: str, timeout: int = 10) -> tuple[bool, Any]:
     try:
-        resp = requests.delete(f"{API_BASE_URL}{path}", headers=_auth_headers(), timeout=timeout)
+        resp = _HTTP.delete(f"{API_BASE_URL}{path}", headers=_auth_headers(), timeout=timeout)
     except requests.RequestException:
         return False, "Unable to reach the backend service."
     if resp.status_code != 200:
@@ -522,7 +523,7 @@ def _api_delete(path: str, timeout: int = 10) -> tuple[bool, Any]:
 
 def _api_login(username: str, password: str) -> tuple[bool, dict[str, Any] | str]:
     try:
-        resp = requests.post(f"{API_BASE_URL}/login", json={"username": username, "password": password}, timeout=10)
+        resp = _HTTP.post(f"{API_BASE_URL}/login", json={"username": username, "password": password}, timeout=10)
     except requests.RequestException:
         return False, "Unable to reach the Vistara Enterprise RAG backend service."
     if resp.status_code != 200:
@@ -533,13 +534,31 @@ def _api_login(username: str, password: str) -> tuple[bool, dict[str, Any] | str
 
 
 def _api_get_health() -> str:
+    return _cached_health()
+
+
+@st.cache_data(ttl=20, show_spinner=False)
+def _cached_health() -> str:
     try:
-        resp = requests.get(f"{API_BASE_URL}/health", timeout=5)
+        resp = _HTTP.get(f"{API_BASE_URL}/health", timeout=5)
         if resp.status_code == 200:
             return str(resp.json().get("privacy_mode", "on"))
     except requests.RequestException:
         pass
     return "on"
+
+
+@st.cache_data(ttl=120, show_spinner=False)
+def _cached_static_get(path: str, jwt_token: str) -> tuple[bool, Any]:
+    if not jwt_token:
+        return False, "Authentication required."
+    try:
+        resp = _HTTP.get(f"{API_BASE_URL}{path}", headers={"Authorization": f"Bearer {jwt_token}"}, timeout=15)
+    except requests.RequestException:
+        return False, "Unable to reach the backend service."
+    if resp.status_code != 200:
+        return False, f"Request failed ({resp.status_code})"
+    return True, resp.json()
 
 
 # ---------------------------------------------------------------------------
@@ -839,6 +858,7 @@ def render_sidebar(role: str, current_privacy: str) -> str:
             if desired_mode != current_privacy:
                 ok, new_mode = _api_post("/privacy-mode", {"enabled": privacy_toggle})
                 if ok:
+                    _cached_health.clear()
                     st.toast(f"Privacy mode switched to {str(new_mode.get('privacy_mode', 'on')).upper()}")
                     st.rerun()
 
@@ -909,9 +929,10 @@ def render_header_with_breadcrumbs(active_page: str, subtitle: str) -> str:
 
 
 def render_dashboard() -> None:
-    ok_comp, data = _api_get("/api/company")
-    ok_dept, dept_res = _api_get("/api/departments")
-    ok_proj, proj_res = _api_get("/api/projects")
+    tok = str(st.session_state.get("jwt_token", ""))
+    ok_comp, data = _cached_static_get("/api/company", tok)
+    ok_dept, dept_res = _cached_static_get("/api/departments", tok)
+    ok_proj, proj_res = _cached_static_get("/api/projects", tok)
     if not ok_comp:
         st.error(str(data))
         return
@@ -1113,7 +1134,7 @@ def _start_async_question(question: str) -> None:
     st.session_state["is_generating"] = True
 
 
-@st.fragment(run_every=0.3)
+@st.fragment(run_every=1.5)
 def _poll_active_generation() -> None:
     if not st.session_state.get("is_generating"):
         return
@@ -1488,7 +1509,8 @@ def _flatten_nodes(nodes: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def render_hierarchy_page() -> None:
     _render_position_legend()
 
-    ok_d, d_res = _api_get("/api/departments")
+    tok = str(st.session_state.get("jwt_token", ""))
+    ok_d, d_res = _cached_static_get("/api/departments", tok)
     dept_names = ["All"] + [d["name"] for d in d_res.get("departments", [])] if ok_d else ["All"]
 
     c_dept, c_emp = st.columns([1.2, 2.2])
@@ -1598,7 +1620,7 @@ def render_hierarchy_page() -> None:
 
 
 def render_departments_page() -> None:
-    ok, res = _api_get("/api/departments")
+    ok, res = _cached_static_get("/api/departments", str(st.session_state.get("jwt_token", "")))
     if not ok:
         st.error(str(res))
         return
@@ -1655,7 +1677,7 @@ def render_departments_page() -> None:
 
 def render_projects_page() -> None:
     _render_position_legend()
-    ok, res = _api_get("/api/projects")
+    ok, res = _cached_static_get("/api/projects", str(st.session_state.get("jwt_token", "")))
     if not ok:
         st.error(str(res))
         return
